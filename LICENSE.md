@@ -1,4 +1,4 @@
-# Licencia KAI Mayday, verzia 1.0
+# Licencia KAI Mayday, verzia 1.1
 
 > **Všetky práva vyhradené.** Toto nie je open source. Štruktúra sa inšpiruje licenciou Apache 2.0 a pravidlami zodpovedného použitia. Znenie je vlastné. [English version](LICENSE.en.md)
 
@@ -8,27 +8,30 @@
 
 - **Dielo:** zdrojový kód, vzhľad, konfigurácia a dokumentácia aplikácie KAI Mayday.
 - **Hlasový vzor:** čísla vypočítané z reči človeka, podľa ktorých aplikácia odhaduje, kto hovorí.
-- **Používateľ:** osoba, ktorá má licenciu alebo povolenie podľa bodu 3.
+- **Používateľ:** osoba, ktorá používa demo alebo má licenciu či povolenie podľa bodu 3.
+- **Licenčný kľúč:** text vydaný Nositeľom, ktorým sa aplikácia odomkne na jednom zariadení do uvedeného dňa.
 
 ## 2. Čo smieš s týmto repozitárom
 
-Ak doň máš prístup, smieš si ho prezerať. Ak je verejný, platia aj práva, ktoré vyžadujú podmienky GitHubu, teda zobrazenie a kópia (fork) v rámci GitHubu. Na všetko ostatné treba povolenie podľa bodu 3.
+Kód si smieš prečítať. Na GitHube platia aj práva, ktoré vyžadujú jeho podmienky, teda zobrazenie a kópia (fork) v rámci GitHubu. To, že je kód verejný, nedáva právo aplikáciu používať, meniť ani šíriť. Na to treba demo, licenciu alebo povolenie podľa bodu 3.
 
 ## 3. Použitie inými osobami
 
-Nositeľ smie Dielo používať, meniť, predávať a licencovať bez obmedzenia. Iným osobám právo na použitie vzniká až zaplatením ročnej licencie alebo písomným povolením Nositeľa.
+Nositeľ smie Dielo používať, meniť, predávať a licencovať bez obmedzenia. Iné osoby smú aplikáciu používať ako demo, so zaplatenou ročnou licenciou alebo s písomným povolením Nositeľa.
 
 | Druh | Cena | Čo dovoľuje | Čo nedovoľuje |
 |---|---|---|---|
+| **D, demo** | zadarmo | používať celú aplikáciu na jednom zariadení 30 dní od prvého spustenia, súkromne aj vo firme | opakované demo na tom istom zariadení a všetko, čo nedovoľuje licencia R |
 | **R, ročná licencia** | **10 € za jedno zariadenie a rok** | používať aplikáciu na jednom zariadení, súkromne aj vo firme | predaj, prenájom alebo sprístupnenie Diela ďalej, zmenu kódu |
 | **P, partnerská** | podľa zmluvy | zabudovanie do vlastného výrobku | len v rozsahu osobitnej zmluvy |
 
-1. Rok sa počíta odo dňa aktivácie. Licencia sa sama nepredlžuje, ak sa strany nedohodnú inak.
-2. Zariadenie je jeden počítač, telefón alebo tablet. Pri jeho výmene sa licencia smie preniesť, na starom zariadení sa aplikácia odstráni.
-3. Po skončení licencie sa aplikácia prestane používať. Vlastné texty používateľa mu ostávajú.
-4. Cena nezahŕňa služby iných firiem, napríklad Claude alebo OpenAI.
-5. Zákonné práva spotrebiteľa tým nie sú dotknuté.
+1. Licencia R platí 365 dní odo dňa vydania Licenčného kľúča. Posledný deň je uvedený v aplikácii. Sama sa nepredlžuje.
+2. Zariadenie je jeden počítač, telefón alebo tablet. Pri jeho výmene Nositeľ bezplatne vydá nový kľúč na zvyšok obdobia a na starom zariadení sa aplikácia odstráni.
+3. Po skončení dema alebo licencie sa zastaví diktovanie a rozhovor. Vlastné texty ostávajú Používateľovi a aplikácia mu ich naďalej ukáže.
+4. Licenčný kľúč je iba pre zariadenie, na ktoré bol vydaný. Nesmie sa zverejniť, predať ani obchádzať.
+5. Cena nezahŕňa služby iných firiem, napríklad Claude alebo OpenAI.
 6. Povolenie je nevýhradné.
+7. Zákonné práva spotrebiteľa nie sú touto licenciou dotknuté. Ak sa s nimi niektorý bod rozchádza, platí zákon. Kúpu podrobne upravujú [obchodné podmienky](https://marv.sk/kai-mayday/podmienky.html).
 
 ## 4. Podmienky pre Používateľa
 
@@ -59,12 +62,12 @@ Právo používať názvy KAI a KAI Mayday mimo povinného označenia sa neudeľ
 
 ## 9. Záruka a zodpovednosť
 
-Dielo sa poskytuje tak, ako je, bez záruky. Nositeľ zodpovedá len v rozsahu, ktorý zákon nedovoľuje vylúčiť.
+Kód v repozitári a demo sa poskytujú tak, ako sú, bez záruky. Pri zaplatenej licencii zodpovedá Nositeľ za vady podľa zákona a obchodných podmienok. Nad tento rozsah zodpovedá len vtedy, keď to zákon nedovoľuje vylúčiť.
 
 ## 10. Zánik
 
-Porušením bodov 4 až 6 povolenie zaniká. Pri bodoch 4.1 a 4.2 zanikne, len ak sa náprava neurobí do 30 dní od upozornenia. Po zániku Používateľ Dielo aj hlasové vzory vymaže.
+Závažným porušením tejto licencie povolenie zaniká. Ak sa dá porušenie napraviť, zanikne, len ak sa to nestane do 30 dní od upozornenia. Po zániku Používateľ Dielo aj hlasové vzory vymaže.
 
 ## 11. Rozhodné právo
 
-Platí právo Slovenskej republiky. Prednosť má slovenské znenie.
+Platí právo Slovenskej republiky. Spotrebiteľovi ostáva aj povinná ochrana krajiny, v ktorej žije. Prednosť má slovenské znenie.

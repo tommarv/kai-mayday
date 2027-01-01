@@ -1,6 +1,45 @@
 {
  "nazov": "English",
  "texty": {
+  "Licencia platí do {0}.": "The licence is valid until {0}.",
+  "Licencia sa skončila. Nový kľúč vložíš v Nastavenia → Licencia.": "The licence has expired. Enter a new key in Settings → Licence.",
+  "Záznam o deme je poškodený. Napíš nám cez Nastavenia → Licencia.": "The demo record is damaged. Write to us from Settings → Licence.",
+  "Demo, ostáva dní: {0}.": "Demo, days left: {0}.",
+  "Demo sa skončilo. Kľúč vložíš v Nastavenia → Licencia.": "The demo has ended. Enter a key in Settings → Licence.",
+  "Skopírované. Klikni, kam text patrí, a stlač ⌘V.": "Copied. Click where the text belongs and press ⌘V.",
+  "Licencia…": "Licence…",
+  "Licencia": "Licence",
+  "Zisťujem stav licencie.": "Checking the licence.",
+  "Demo sa skončilo. Diktovanie a rozhovor sú vypnuté, ostatné funguje.": "The demo has ended. Dictation and conversation are off, everything else works.",
+  "Licencia sa skončila {0}. Diktovanie a rozhovor sú vypnuté, ostatné funguje.": "The licence expired on {0}. Dictation and conversation are off, everything else works.",
+  "Licencia sa končí {0}. Sama sa nepredĺži.": "The licence ends on {0}. It does not renew by itself.",
+  "Kód zariadenia": "Device code",
+  "Skopírované.": "Copied.",
+  "Kúpiť licenciu, 10 € na rok": "Buy a licence, €10 per year",
+  "Napísať nám o licenciu": "Write to us about a licence",
+  "Otvorí sa e-mail na info@marvtechnologies.sk s kódom zariadenia. Odošleš ho sám, aplikácia nič neposiela.": "An e-mail to info@marvtechnologies.sk with the device code opens. You send it yourself, the app sends nothing.",
+  "Kľúče sa v tejto verzii ešte nevydávajú.": "Keys are not issued for this version yet.",
+  "Licenčný kľúč": "Licence key",
+  "Vložiť kľúč": "Enter key",
+  "Hotovo": "Done",
+  "Kľúč nesedí. Skontroluj, či je skopírovaný celý.": "The key does not match. Check that you copied all of it.",
+  "Tento kľúč patrí inému zariadeniu.": "This key belongs to another device.",
+  "Platnosť tohto kľúča sa už skončila.": "This key has already expired.",
+  "Stav licencie sa nedá zistiť.": "The licence state cannot be read.",
+  "KAI Mayday: licencia": "KAI Mayday: licence",
+  "Dobrý deň, chcem licenciu KAI Mayday na rok.": "Hello, I would like a one-year KAI Mayday licence.",
+  "Kód zariadenia: {0}": "Device code: {0}",
+  "Obchodné podmienky": "Terms and conditions",
+  "Meno alebo firma:": "Name or company:",
+  "Kam má ísť tvoj text?": "Where should your text go?",
+  "Kamkoľvek": "Anywhere",
+  "Text sa skopíruje a ty ho vložíš cez ⌘V.": "The text is copied and you paste it with ⌘V.",
+  "Text sa skopíruje a otvorí sa ChatGPT.": "The text is copied and ChatGPT opens.",
+  "Treba agenta Claude Code, inak text nikto neprečíta.": "Needs a Claude Code agent, otherwise nobody reads it.",
+  "Tu uvidíš svoje diktáty, kým je okno otvorené.": "Your dictations appear here while the window is open.",
+  "Zmeníš to kedykoľvek v Nastaveniach.": "You can change this any time in Settings.",
+  "Schránka (⌘V kamkoľvek)": "Clipboard (⌘V anywhere)",
+  "Claude (treba agenta)": "Claude (needs an agent)",
   "Cudzí hlas som vynechal.": "I left out a stranger’s voice.",
   "Dve minúty bolo ticho, rozhovor sa skončil.": "Two minutes of silence, the conversation has ended.",
   "Hotovo, odoslané.": "Done, sent.",
@@ -192,7 +231,29 @@
   "Predošlý text ostal.": "The earlier text is kept.",
   "Z minula ostal neposlaný text.": "There is an unsent text from last time.",
   "V priečinku čaká {0} textov. Bez nastaveného agenta ich Claude nedostane.": "{0} texts are waiting in the folder. Claude won't get them unless an agent is set up.",
-  "Maže to aj texty, ktoré si Claude ešte neprevzal.": "This also deletes texts Claude has not picked up yet."
+  "Maže to aj texty, ktoré si Claude ešte neprevzal.": "This also deletes texts Claude has not picked up yet.",
+  "Nový riadok.": "New line.",
+  "Nový odsek.": "New paragraph.",
+  "Zmazané: {0}": "Deleted: {0}",
+  "Nie je čo zmazať.": "There is nothing to delete.",
+  "Text čaká, pošli ho tlačidlom.": "The text is waiting, send it with the button.",
+  "Prečítaj si text, oprav ho a klikni Poslať.": "Read the text, correct it and click Send.",
+  "Tri minúty bolo ticho, diktát sa skončil.": "Three minutes of silence, the dictation has ended.",
+  "Diktovať": "Dictate",
+  "Začne diktát bez slova {0}. Funguje aj skratka ⌃⌥M, druhé stlačenie text odošle.": "Starts dictation without saying {0}. The shortcut ⌃⌥M works too, pressing it again sends the text.",
+  "Mikrofón neposiela zvuk, skúšam ho znova.": "The microphone is not sending sound, trying it again.",
+  "Mikrofón je stíšený alebo neposiela zvuk.": "The microphone is muted or not sending sound.",
+  "Mikrofón dve minúty neposlal zvuk. Skontroluj ho a klikni Zapnúť.": "The microphone has sent no sound for two minutes. Check it and click Turn on.",
+  "Otvoriť nastavenia mikrofónu": "Open microphone settings",
+  "Pred odoslaním ukázať text na opravu": "Show the text for correction before sending",
+  "Slovník…": "Dictionary…",
+  "Slovník": "Dictionary",
+  "Na každý riadok jedna dvojica: čo počítač píše zle = čo má napísať. Platia celé slová, tvary slova pridaj zvlášť.": "One pair per line: what the computer gets wrong = what it should write. Whole words only, add other word forms separately.",
+  "Skratka ⌃⌥M: začať diktát, znova = odoslať": "Shortcut ⌃⌥M: start dictation, again = send",
+  "Skopírovať posledný diktát": "Copy the last dictation",
+  "Ukázať okno": "Show window",
+  "Ukončiť KAI Mayday": "Quit KAI Mayday",
+  "Neposlaný text, môžeš ho opraviť:": "Unsent text, you can correct it:"
  },
  "rec": {
   "start": [
@@ -272,6 +333,18 @@
   ],
   "z_ticha": [
    "thank you"
-  ]
+  ],
+  "upravy": {
+   "riadok": [
+    "new line"
+   ],
+   "odsek": [
+    "new paragraph"
+   ],
+   "spat": [
+    "delete last sentence",
+    "delete the last sentence"
+   ]
+  }
  }
 }

@@ -1,4 +1,4 @@
-KAI Mayday pre Windows, skúšobná verzia 0.4 (na Windows ešte neodskúšaná). Nahrávky ani hlasový vzor autora neobsahuje.
+KAI Mayday pre Windows, skúšobná verzia 0.6 (na Windows ešte neodskúšaná). Nahrávky ani hlasový vzor autora neobsahuje.
 
 INŠTALÁCIA
 1. ZIP celý rozbaľ (pravý klik, Extrahovať všetko).
@@ -18,7 +18,9 @@ JAZYKY
 Jazyk okna je slovenčina alebo angličtina. Jazyk reči sa volí zvlášť, predvolená je slovenčina. Anglicky sa končí „over and out“. Slovo na začiatok a koniec sa dá v okne prepísať. Iné jazyky než slovenčina a angličtina majú povely zatiaľ po anglicky.
 
 LICENCIA
-Podmienky sú v LICENSE.md: 10 € za jedno zariadenie a rok. Aktivácia ani platba v tejto skúšobnej verzii ešte nie sú. Cudzie súčasti sú v TRETIE_STRANY.md.
+Podmienky sú v LICENSE.md. Demo má 30 dní od prvého spustenia a vie všetko. Potom licencia: 10 € za jedno zariadenie a rok.
+Klikni v okne na Licencia, skopíruj kód zariadenia alebo klikni Kúpiť licenciu. Po zaplatení dostaneš kľúč a vložíš ho tam. Kým sa kľúče nevydávajú, okno to povie.
+Začiatok dema a kľúč ostanú v počítači aj po odinštalovaní. Cudzie súčasti sú v TRETIE_STRANY.md.
 
 SÚKROMIE
 Zvuk sa neukladá ani neposiela, prepis beží v počítači. Texty diktátov ostávajú v %LOCALAPPDATA%\KAI Mayday\diktaty.

@@ -91,6 +91,21 @@
   "z_ticha": [
    "ďakujem",
    "zdravíte"
-  ]
+  ],
+  "upravy": {
+   "riadok": [
+    "nový riadok",
+    "ďalší riadok"
+   ],
+   "odsek": [
+    "nový odsek",
+    "ďalší odsek"
+   ],
+   "spat": [
+    "zmaž poslednú vetu",
+    "vymaž poslednú vetu",
+    "zmazať poslednú vetu"
+   ]
+  }
  }
 }

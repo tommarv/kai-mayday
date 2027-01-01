@@ -1,6 +1,6 @@
 # KAI Mayday, user guide
 
-Version 1.11.0 for Mac, 0.4 for Windows. Po slovensky: [NAVOD.md](NAVOD.md)
+Version 1.13.0 for Mac, 0.6 for Windows, 0.3.1 for Android. Po slovensky: [NAVOD.md](NAVOD.md)
 
 ## 1. What you need
 
@@ -9,19 +9,23 @@ Version 1.11.0 for Mac, 0.4 for Windows. Po slovensky: [NAVOD.md](NAVOD.md)
 | Computer | Apple chip (M1 or newer) | 64-bit processor |
 | System | macOS 26 or newer | Windows 10 or 11 |
 | Memory | 16 GB recommended | 16 GB recommended |
-| Free space | about 5 GB | 12 GB |
+| Free space | 8 GB | 12 GB |
 | Graphics card | not needed | NVIDIA makes it faster, not required |
 | Microphone | the built-in one is enough, a headset is better | same |
 | Internet | only for installation | only for installation |
 
 It has been tested only on a MacBook Pro M5 Pro with 24 GB. It has not yet run on a real Windows PC. The 16 GB figure is an estimate.
 
-There is no app for iPhone, iPad, Android or Linux yet.
+There is a test version for Android. There is no app for iPhone, iPad or Linux yet.
+
+**Android:** speech is transcribed on the phone only and the audio never leaves it. Dictation therefore needs **Android 13 or newer** and a phone that can transcribe the chosen language by itself. If the phone offers the language for download, the app asks first. If the phone cannot do it, the app says so and does not record. Typing, copying and sending text works from Android 8. We do not know yet which phones can transcribe Slovak. Google does not name it in its [published lists](https://developers.google.com/ml-kit/genai/speech-recognition/android) (as of 1 January 2027).
 
 ## 2. Installation
 
 ### Mac
-There is no ready-made installer yet, the app is built from its folder. Install Python 3.11 first.
+**Package:** extract `KAI_Mayday_Mac_1.13.0.zip`, open `Instaluj.command` and follow `CITAJ.txt`. The installer's messages are in Slovak. It has not been tried on another Mac yet.
+
+**From source:** install Python 3.11 first.
 
 1. Apple tools:
 ```bash
@@ -42,7 +46,7 @@ python3.11 -m venv ~/whisper-env/venv
 
 Voice recognition needs the ECAPA model (83 MB) in `modely/ecapa`. Without it, and until the app knows your voice, you confirm every dictation with Send.
 
-The app starts in Slovak. Switch it in **Nastavenia → Jazyk okna → English**, and the speech in **Speech language → English**.
+On first start choose English in the top right corner of the first question. You can change it later in **Settings**.
 
 ### Windows
 1. Extract the whole ZIP (right click, Extract All).
@@ -67,6 +71,10 @@ You can teach it again with **Learn my voice**. On a Mac it asks for your finger
 2. Say what you want.
 3. Say **over and out**. The text is sent.
 
+You can start without saying Mayday: use the **Dictate** button or the shortcut **⌃⌥M** (Control, Option, M) in any app (Mac). Press it again to send the text. The app must be turned on, and your voice is checked in the same way.
+
+If you forget to say the end words, the dictation ends by itself after three minutes of silence. The text is not sent, it waits in the window.
+
 On Windows, first click into the text field in Claude or ChatGPT. In the desktop app the text is pasted by itself; in a browser, check it and click **Paste into**.
 
 ### Conversation (Mac only)
@@ -80,6 +88,9 @@ Answers currently need a connected agent. Without one, only dictation works.
 |---|---|---|
 | Mayday | Mayday | starts dictation |
 | over and out | koniec | sends the dictation |
+| new line | nový riadok | continues on a new line |
+| new paragraph | nový odsek | leaves an empty line |
+| delete last sentence | zmaž poslednú vetu | deletes the last sentence of the dictation |
 | Mayday, conversation | Mayday, rozhovor | starts a conversation |
 | end conversation | koniec rozhovoru | ends the conversation |
 | full screen | na celú obrazovku | enlarges the sample |
@@ -91,7 +102,7 @@ Answers currently need a connected agent. Without one, only dictation works.
 | close file | zavri súbor | closes the open file |
 | close all files | zavri všetky súbory | closes all files |
 
-All rows except the first two are Mac only. The sample commands work only during a conversation. The last four work only while a file is open. English passed a test with a synthetic voice, a live speaker has not tried it.
+New line, new paragraph and deleting work only during dictation. Say them on their own, with a short pause before and after. In the middle of a sentence they are ordinary words. The commands from the conversation row down are Mac only. The sample commands work only during a conversation. The last four work only while a file is open. English passed a test with a synthetic voice, a live speaker has not tried it.
 
 ### Reading files (Mac only)
 Click **Open file** or a sample that contains text. It opens txt, md, pdf, csv and code. You can enlarge the text, search, copy and have it read aloud. If you select something, only that is read. Close it with the button or Esc. The file is never changed.
@@ -99,13 +110,17 @@ Click **Open file** or a sample that contains text. It opens txt, md, pdf, csv a
 There is a short pause after each part, when the microphone can hear “stop”. The **Stop** button is more reliable. Slovak is read by KAI Voice Emotion, other languages by the system voice.
 
 ### Buttons
-- **Send:** the app is not sure it is you, or sending failed. The text stays in the window until you send or discard it. Unsent text is offered again after a restart, for up to one day.
+- **Dictate** (Mac): starts dictation without saying Mayday.
+- **Menu bar icon** (Mac): shows whether the app is listening. You can dictate from it, copy the last dictation, and turn the app on or off.
+- **Send:** the app is not sure it is you, or sending failed. On the Mac you can correct the text first. It stays in the window until you send or discard it. Unsent text is offered again after a restart, for up to one day.
 - **Interrupt:** the agent goes quiet at once (Mac, Cmd and full stop).
 - **Discard:** the dictation is not sent.
 - **Turn off:** switches the microphone off. Closing the window does the same.
 
 ### Settings
-- **Assistant** (Mac): Claude or ChatGPT. With ChatGPT the text is copied and the app opens, press ⌘V. Only Claude can hold a conversation.
+- **Assistant** (Mac): where the text goes. The app asks on first start. **Clipboard** is the default: the text is copied and you paste it anywhere with ⌘V. **ChatGPT** also opens. **Claude** needs a Claude Code agent, otherwise the text stays in a folder and nobody reads it. Only Claude can hold a conversation.
+- **Dictionary** (Mac): what the computer gets wrong and what it should write, for example `ja blko = Jablko`. It works on whole words, add other word forms separately.
+- **Show the text for correction before sending** (Mac): the dictation waits in the window until you check it and click **Send**. Off by default.
 - **Sleep (Mac):** after 15 minutes without speech about 2.5 GB of memory is released. The microphone keeps listening and the first sentence is not lost, but the reply may come a few seconds later. Change the minutes with `spanok_min` in `nastavenia.json`, 0 turns sleep off.
 - **Window language:** Slovak or English.
 - **Speech language:** separate from the window. Besides Slovak and English, commands are in English for now and dictation ends with “over and out”. German was tried only with a synthetic voice, the others not at all.
@@ -114,7 +129,21 @@ There is a short pause after each part, when the microphone can hear “stop”.
 - **Interrupt by voice** (Mac): headphones only. It is unreliable with a loudspeaker.
 - **Delete texts:** Mac after 7, 30 or 90 days, Windows after 30. Only new texts, permanently.
 
-## 5. If something does not work
+## 5. Demo and licence
+The **demo** lasts 30 days from the first start and can do everything. No account or card is needed. During the last 7 days the window shows how many are left.
+
+A **licence** costs €10 per device and year:
+1. Open **Settings → Licence…** (Windows and Android: the button in the window).
+2. Click **Buy a licence**. An e-mail with the device code opens and you send it yourself. The terms and conditions are linked next to it.
+3. After payment you receive a key. Paste it into the field and click **Enter key**.
+
+A reminder appears two weeks before the end. The licence does not renew by itself. If you enter an older key by mistake, the longer one stays.
+
+After it ends, you cannot start a new dictation or conversation. A dictation in progress is finished and everything else keeps working. The app sends nothing, it checks the key on the device. While the window says keys are not issued yet, only the demo runs.
+
+The demo start and the key stay on the computer after uninstalling. On a phone they are deleted with the app, so keep the key.
+
+## 6. If something does not work
 
 | What you see | What to do |
 |---|---|
@@ -122,9 +151,11 @@ There is a short pause after each part, when the microphone can hear “stop”.
 | “strange or uncertain voice” | Speak closer and calmly. If it keeps happening, teach your voice again. |
 | It writes down other people | Turn on Strict voice check and Only when addressed. |
 | “No answer within a minute” | The agent is not running or is busy. The text is saved. |
-| “Speech recognition stopped” | Turn it off and on. Details are in `chyby.log`. |
+| “Speech recognition stopped” | Turn it off and on. Details are in `chyby.log`, from the previous run in `chyby_predosle.log`. |
+| “The microphone is muted” | Turn on the microphone on your headphones or in the sound settings. |
+| “The microphone is not sending sound” | The app keeps trying for two minutes. Then check it and click Turn on. |
 
-## 6. Privacy
+## 7. Privacy
 Sound is not stored and does not leave the computer. Texts and numbers describing your voice are stored. When you paste or send a text to Claude or ChatGPT, that service receives it.
 
 **The voice check is not a lock.** A recording or a very similar voice can pass. Do not confirm payments, deletion or publishing by voice.

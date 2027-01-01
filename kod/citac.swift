@@ -194,6 +194,26 @@ struct Pdf: NSViewRepresentable {
 
 @MainActor final class Dvojica: ObservableObject { @Published var a = ""; @Published var b = "" }
 /// Spúšťacie a koncové slovo pre zvolený jazyk reči.
+/// nastavenia.json: slovnik; jadro ho použije hneď na ďalší text
+struct Slovnik: View {
+    @ObservedObject var n: Nastavenia
+    @Environment(\.dismiss) private var zavri
+    @StateObject private var p = Dvojica()
+    static func text(_ s: [String: String]) -> String { s.sorted { $0.key.localizedCompare($1.key) == .orderedAscending }.map { "\($0.key) = \($0.value)" }.joined(separator: "\n") }
+    static func citaj(_ t: String) -> [String: String] {
+        var v: [String: String] = [:]
+        for r in t.components(separatedBy: .newlines) { let c = r.split(separator: "=", maxSplits: 1).map { $0.trimmingCharacters(in: .whitespaces) }; if c.count == 2, !c[0].isEmpty, !c[1].isEmpty { v[c[0]] = c[1] } }
+        return v
+    }
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text(T("Slovník")).font(.headline)
+            Text(T("Na každý riadok jedna dvojica: čo počítač píše zle = čo má napísať. Platia celé slová, tvary slova pridaj zvlášť.")).font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+            TextEditor(text: $p.a).font(.body.monospaced()).frame(height: 180).border(.separator)
+            HStack { Spacer(); Button(T("Zrušiť")) { zavri() }.keyboardShortcut(.cancelAction); Button(T("Uložiť")) { if n.uloz("slovnik", Self.citaj(p.a)) { zavri() } }.keyboardShortcut(.return, modifiers: .command) }
+        }.padding(20).frame(width: 440).onAppear { p.a = Self.text(Nastavenia.citaj()["slovnik"] as? [String: String] ?? [:]) }
+    }
+}
 struct Slova: View {
     @ObservedObject var n: Nastavenia
     @Environment(\.dismiss) private var zavri

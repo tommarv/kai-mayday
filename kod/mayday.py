@@ -91,6 +91,14 @@ def bez_hlasky(t):
 
 def povel(t):
     b = bez(t); return next((p for p, V in dict(rec("povely", {})).items() if b and b in map(bez, V)), None)
+def uprava(t):
+    """riadok | odsek | spat, keď je celý úsek medzi odmlkami iba tento povel; uprostred vety je to obyčajný text"""
+    b = bez(t); return next((p for p, V in dict(rec("upravy", {})).items() if b and b in map(bez, V)), None)
+def slovnik(t):
+    """nastavenia.json: slovnik {čo počuje: čo má napísať}. Celé slová, na veľkosti písmen nezáleží, všetko naraz, takže sa náhrady nereťazia."""
+    S = nast("slovnik"); S = {" ".join(k.lower().split()): v for k, v in S.items() if isinstance(v, str) and k.strip()} if isinstance(S, dict) else {}
+    if not S: return t
+    return re.sub(r"(?<!\w)(?:" + "|".join(r"\s+".join(map(re.escape, k.split())) for k in sorted(S, key=len, reverse=True)) + r")(?!\w)", lambda m: S.get(" ".join(m[0].lower().split()), m[0]), t, flags=re.I)
 SUBOROVE = {"zavri_subor", "zavri_vsetky", "precitaj", "stop"}
 ZATVARA = {"zavri", "zavri_subor", "zavri_vsetky", "stop"}      # smie aj neistý hlas, nič nespúšťajú
 
@@ -113,18 +121,24 @@ def uloz(text, kam, pripona=""):
     d = kam / f".{n}.cast"; d.write_text(text + "\n", encoding="utf-8"); c = kam / f"{n}{pripona}.txt"; d.rename(c); return c
 
 def samostatna(): return KOREN == MOD / "data"      # inštalácia z balíka, bez hlasovej časti a jej agentov
-def chatgpt(): return nast("pomocnik") == "chatgpt"
+def pomocnik():
+    """claude | chatgpt | schranka. V samostatnej inštalácii je bez voľby schránka: priečinok bez agenta nikto nečíta."""
+    p = nast("pomocnik"); return p if p in ("claude", "chatgpt", "schranka") else "schranka" if samostatna() else "claude"
+def chatgpt(): return pomocnik() == "chatgpt"
+def skopiruj(t): subprocess.run(["/usr/bin/pbcopy"], input=t.encode(), check=True, env={**os.environ, "LC_CTYPE": "UTF-8"}, timeout=5)
 def do_chatgpt(t):
     """Text sa skopíruje a otvorí sa ChatGPT; vloží ho až človek cez ⌘V, aby neskončil v inom okne. Do prijate/ vtedy nejde, Claude ho nedostane."""
-    subprocess.run(["/usr/bin/pbcopy"], input=t.encode(), check=True, env={**os.environ, "LC_CTYPE": "UTF-8"}, timeout=5)
+    skopiruj(t)
     try: return subprocess.run(["/usr/bin/open", "-a", "ChatGPT"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=15).returncode == 0
     except (OSError, subprocess.SubprocessError): return False      # text už v schránke je
 def odovzdaj(t, kam, pripona=""):
     """Odovzdá diktát zvolenému pomocníkovi a vráti správu pre okno."""
-    if not chatgpt():
+    if pomocnik() == "claude" or kam.name == "diktaty":      # diktaty/ = Windows, do schránky dáva text okno
         uloz(t, kam, pripona); n = len(list(kam.glob("*.txt"))) if kam.name == "prijate" and samostatna() else 0
         return T("Hotovo, odoslané.") + (" " + T("V priečinku čaká {0} textov. Bez nastaveného agenta ich Claude nedostane.", n) if n > 3 else "")
-    try: return T("Skopírované. V ChatGPT stlač ⌘V.") if do_chatgpt(t) else T("Skopírované. ChatGPT sa neotvoril, vlož text cez ⌘V.")
+    try:
+        if pomocnik() == "schranka": skopiruj(t); return T("Skopírované. Klikni, kam text patrí, a stlač ⌘V.")
+        return T("Skopírované. V ChatGPT stlač ⌘V.") if do_chatgpt(t) else T("Skopírované. ChatGPT sa neotvoril, vlož text cez ⌘V.")
     except subprocess.SubprocessError as e: raise OSError(str(e)) from e
 
 ODOSLI = .65                               # prísna kontrola: pod touto zhodou sa nič neodošle bez kliknutia; 1. 1. 2027 mal iný človek 0,60
@@ -152,23 +166,28 @@ def uprac(kde=(), teraz=None):
             if re.match(r"\d{8}_\d{6}", p.name) and od <= p.name[:15] < hranica and not p.is_symlink(): p.unlink(missing_ok=True); n += 1
     return n
 
+ZABUDNUTY = 180                            # po koľkých sekundách ticha sa diktát bez slova koniec skončí sám
 UCENIE = 25                                # koľko sekúnd jeho reči treba na naučenie hlasu
 
 class Diktat:
     """prepis(zvuk, kratky) -> text; hlas(**udaje) = správa oknu."""
     def __init__(self, prepis, hlas, kam):
-        self.zlyhalo, self.odloz, self.von = "", lambda t: None, hlas      # text, ktorý sa nepodarilo odoslať: ostáva v okne aj na disku, kým ho nepošle alebo nezahodí
-        self.prepis, self.hlas, self.kam, self.zapis, self.kusy, self.ozvi, self.hotovo = prepis, self.povedz, kam, False, [], lambda: "ano", lambda: "hotovo"; self.kod, self.E, self.vyn = None, None, 0; self.neiste, self.skore, self.prisna = "", [], prisna; self.smie_rozhovor, self.rozh, self.cas = False, None, time.time; self.volno, self.osl, self.iba_moment, self.subor = 0, False, lambda: False, lambda p: False      # kod = hlas.Hlas; None iba v testoch bez modelu; rozh = None | rozhovor | premyslam | hovori
+        self.oprava = lambda t: None; self.zlyhalo, self.odloz, self.von = "", lambda t: None, hlas      # text, ktorý sa nepodarilo odoslať: ostáva v okne aj na disku, kým ho nepošle alebo nezahodí
+        self.prepis, self.hlas, self.kam, self.zapis, self.kusy, self.ozvi, self.hotovo = prepis, self.povedz, kam, False, [], lambda: "ano", lambda: "hotovo"; self.kod, self.E, self.vyn = None, None, 0; self.neiste, self.skore, self.prisna = "", [], prisna; self.smie_rozhovor, self.rozh, self.cas = False, None, time.time; self.volno, self.osl, self.iba_moment, self.subor = 0, False, lambda: False, lambda p: False; self.dovod = lambda: ""      # kod = hlas.Hlas; None iba v testoch bez modelu; rozh = None | rozhovor | premyslam | hovori
     def povedz(self, **u):
-        if "stav" in u and "neiste" not in u and self.zlyhalo and self.zlyhalo == self.neiste: u["neiste"] = self.zlyhalo      # okno pri zmene stavu neposlaný text skryje
+        if "stav" in u and "neiste" not in u and self.neiste and (self.zlyhalo == self.neiste or u["stav"] == "pocuvam"): u["neiste"] = self.neiste      # okno pri zmene stavu neposlaný text skryje
         self.von(**u)
+    def nesmie(self): self.hlas(stav="pocuvam", sprava=self.dovod(), zvuk="Funk")      # dovod() = prázdne, alebo prečo sa nediktuje (skončené demo či licencia)
     def cudzi_zatial(self): return self.kod is not None and not self.kod.nauceny      # hlas ešte nepozná: nič sa neodošle bez kliknutia
     def neslo(self, t, e):
         """Odoslanie zlyhalo: text sa nestratí a dá sa poslať znova tlačidlom."""
+        self.nechaj(t, T("Neuložilo sa: {0}", e) + " " + T("Text ostal tu, skús Poslať znova."), "Basso")
+    def nechaj(self, t, sprava, zvuk):
+        """Text ostane v okne aj na disku, kým ho človek nepošle alebo nezahodí."""
         t = t if not self.zlyhalo or self.zlyhalo == t else self.zlyhalo + "\n" + t; self.neiste = self.zlyhalo = t
         try: self.odloz(t)
         except OSError: pass
-        self.hlas(**({} if self.rozh else {"stav": "pocuvam", "text": ""}), neiste=t, sprava=T("Neuložilo sa: {0}", e) + " " + T("Text ostal tu, skús Poslať znova."), zvuk="Basso")
+        self.hlas(**({} if self.rozh else {"stav": "pocuvam", "text": ""}), neiste=t, sprava=sprava, zvuk=zvuk)
     def vybav(self):
         """neistý alebo neposlaný text je odoslaný či zahodený"""
         if self.zlyhalo and self.zlyhalo == self.neiste:
@@ -189,7 +208,20 @@ class Diktat:
         c = chvost(x); k = None if c is None else pred_koncom(self.prepis(c, True))
         if k is None or re.search(r"\w", k): k = pred_koncom(self.prepis(x, True))      # bez jasnej medzery rozhodne celý úsek s nápovedou
         return " ".join(s[:-1]) if k is not None else None
-    def text(self): return " ".join(" ".join(self.kusy).split()).strip(" ,;:-–")
+    def surovy(self): return re.sub(r" *\n *", "\n", " ".join(self.kusy)).strip(" ,;:-–\n")
+    def text(self): return slovnik(self.surovy())
+    def pridaj(self, t):
+        """Kus diktátu, alebo povel na úpravu. Vráti správu pre okno."""
+        p = uprava(t)
+        if p is None: self.kusy.append(" ".join(t.split())); return ""
+        if p != "spat": self.kusy.append("\n" if p == "riadok" else "\n\n"); return T("Nový riadok.") if p == "riadok" else T("Nový odsek.")
+        s = self.surovy(); i = max([m.end() for m in re.finditer(r"[.?!…]\s+|\n+", s)], default=0); self.kusy = [s[:i]]; return T("Zmazané: {0}", s[i:]) if s else T("Nie je čo zmazať.")
+    def diktuj(self):
+        """Tlačidlo alebo klávesová skratka: začne diktát bez slova Mayday, druhé stlačenie ho odošle. Prvá veta musí hlasom sedieť rovnako prísne ako Mayday."""
+        if self.zapis: return self.odosli()
+        if self.rozh or self.E is not None: return
+        if self.dovod(): return self.nesmie()
+        self.zapis, self.kusy, self.skore, self.vyn, self.neiste, self.naposledy = True, [], [], 0, self.zlyhalo, self.cas(); self.hlas(stav="zapisujem", text="", sprava="", zvuk=self.ozvi())
     def moj(self, x, prisne=False):
         """Je to jeho hlas? Zároveň povie oknu, ako veľmi sedí. prisne = začiatok diktátu a každá veta v rozhovore: pri 0,46 prešiel pri skúške iný človek (0,47)."""
         self.z, self.s = 1, len(x) / SR
@@ -219,9 +251,10 @@ class Diktat:
         """Začne alebo skončí rozhovor: veta sa odošle sama po tichu, po odpovedi sa počúva ďalej bez Mayday."""
         if self.rozh: return self.skonci_rozhovor(T("Rozhovor sa skončil."))
         if not self.smie_rozhovor or self.zapis or self.E is not None: return
-        if chatgpt(): return self.hlas(stav="pocuvam", sprava=T("Rozhovor vie zatiaľ iba Claude. Pomocníka zmeníš v Nastaveniach."), zvuk="Funk")
-        self.rozh, self.kusy, self.naposledy = "rozhovor", [], self.cas(); self.volno, self.osl = self.cas() + 20, False; self.hlas(stav="rozhovor", text="", sprava=T("Hovor, po krátkom tichu sa veta odošle sama."), zvuk=self.ozvi())
-    def skonci_rozhovor(self, sprava): self.rozh, self.kusy = None, []; self.hlas(stav="pocuvam", text="", sprava=sprava, zvuk="Glass")
+        if self.dovod(): return self.nesmie()
+        if pomocnik() != "claude": return self.hlas(stav="pocuvam", sprava=T("Rozhovor vie zatiaľ iba Claude. Pomocníka zmeníš v Nastaveniach."), zvuk="Funk")
+        self.neiste = self.zlyhalo; self.rozh, self.kusy, self.naposledy = "rozhovor", [], self.cas(); self.volno, self.osl = self.cas() + 20, False; self.hlas(stav="rozhovor", text="", sprava=T("Hovor, po krátkom tichu sa veta odošle sama."), zvuk=self.ozvi())
+    def skonci_rozhovor(self, sprava): self.rozh, self.kusy, self.neiste = None, [], self.zlyhalo; self.hlas(stav="pocuvam", text="", sprava=sprava, zvuk="Glass")
     def rec(self, x, hlaska, dalej):
         """úsek reči v rozhovore; dalej = ešte hovorí, úsek sa iba rozdelil pre dĺžku"""
         zac = self.cas() - len(x) / SR; ok = self.moj(x, True); t = self.prepis(x, False) if ok or self.z >= .4 else ""; t = bez_hlasky(t) if hlaska else t
@@ -242,7 +275,7 @@ class Diktat:
         volal = False
         while not self.kusy and (z := po_mayday(t)) is not None: t, volal = z, True      # „Mayday“ zo zvyku: bez ďalšieho textu iba odpovie „Áno?“
         if volal and not re.search(r"\w", t): self.naposledy = self.cas(); return self.hlas(zvuk=self.ozvi())
-        k = pred_koncom(t); k = self.koniec_za_vetou(x, t) if k is None else k; self.kusy.append(t if k is None else k)      # „koniec“ zo zvyku sa vynechá
+        k = pred_koncom(t); k = self.koniec_za_vetou(x, t) if k is None else k; self.kusy.append(" ".join((t if k is None else k).split()))      # „koniec“ zo zvyku sa vynechá
         if dalej: return
         t = self.text(); self.kusy = []; povedal = k is not None
         if not re.search(r"\w", t): return
@@ -251,8 +284,14 @@ class Diktat:
         except OSError as e: self.neslo(t, e)
     def takt(self, hovori, prave_hovori):
         """volá sa niekoľkokrát za sekundu: prechody počúvam, premýšľam, Claude hovorí; vráti čas čakania, keď odpoveď začala"""
-        if not self.rozh: return
         c = self.cas()
+        if self.zapis:
+            if hovori or prave_hovori: self.naposledy = c
+            elif c - self.naposledy > ZABUDNUTY:      # zabudol povedať koniec: ďalšia reč v miestnosti sa už nezapíše, text sa nestratí
+                t = self.text(); self.zapis, self.kusy = False, []; s = T("Tri minúty bolo ticho, diktát sa skončil.")
+                self.nechaj(t, s + " " + T("Text čaká, pošli ho tlačidlom."), "Funk") if re.search(r"\w", t) else self.hlas(stav="pocuvam", text="", sprava=s, zvuk="Funk")
+        if not self.rozh: return
+        if self.rozh == "rozhovor" and not self.kusy and not prave_hovori and self.dovod(): return self.skonci_rozhovor(self.dovod())      # licencia sa skončila počas rozhovoru; vyslovená veta ešte odíde
         if hovori or prave_hovori: self.naposledy = c
         if hovori and self.rozh != "hovori":
             z = c - self.odoslane if self.rozh == "premyslam" and not self.iba_moment() else None; self.rozh = "hovori"; self.hlas(stav="hovori", sprava=""); return z
@@ -271,35 +310,41 @@ class Diktat:
             z = po_mayday(self.prepis(x[:int(2.2 * SR)], True))                      # mimo diktátu sa číta iba začiatok vety
             if z is None: return
             if not self.moj(x, True): return self.hlas(stav="pocuvam", sprava=T("Povedal to cudzí alebo neistý hlas, nereagujem."))
+            if self.dovod(): return self.nesmie()      # iba začiatok: rozpísaný diktát sa vždy dokončí
             self.vyn = 0
             if not kr or z:                                                          # presnejší text je bez nápovedy; ak v ňom Mayday nie je, platí ten s nápovedou
                 p = po_mayday(self.prepis(x, False), {"medley", "medlej"})
                 if p is None and not kr: p = po_mayday(self.prepis(x, True))
                 z = z if p is None or (kr and pred_koncom(z) is not None and pred_koncom(p) is None) else p
             if self.smie_rozhovor and len(z.split()) < 4 and any(bez(w).startswith(tuple(map(bez, rec("rozhovor")))) for w in z.split()): return self.rozhovor()      # „Mayday, rozhovor“
-            self.zapis, self.kusy, self.skore = True, [], [(self.z, self.s)]; k = pred_koncom(z)
+            self.neiste = self.zlyhalo; self.zapis, self.kusy, self.skore, self.naposledy = True, [], [(self.z, self.s)], self.cas(); k = pred_koncom(z)
             self.hlas(stav="zapisujem", text="", sprava="", **({"zvuk": self.ozvi()} if k is None else {}))
-        elif not self.moj(x):
+        elif not self.moj(x, not self.skore):      # po spustení tlačidlom je prvá veta tá, ktorá rozhoduje
             self.vyn += 1; return self.hlas(stav="zapisujem", sprava=T("Cudzí hlas som vynechal."))
         else:
-            self.skore.append((self.z, self.s)); z = cisty(self.prepis(x, False)); k = pred_koncom(z)
+            self.naposledy = self.cas(); self.skore.append((self.z, self.s)); z = cisty(self.prepis(x, False)); k = pred_koncom(z)
             if k is None and kr: k = pred_koncom(cisty(self.prepis(x, True))); k = k if k is None else " ".join(z.split()[:len(k.split())])
             if k is None: k = self.koniec_za_vetou(x, z)
-        self.kusy.append(z if k is None else k)
+        s = self.pridaj(z if k is None else k)
         print(f"diktát: {len(x)/SR:.1f} s, slov {len(z.split())}, koniec {'áno' if k is not None else 'nie'}", file=sys.stderr, flush=True)
         if k is not None: self.odosli(False)
-        else: self.hlas(stav="zapisujem", text=self.text())
+        else: self.hlas(stav="zapisujem", text=self.text(), **({"sprava": s, "zvuk": "Tink"} if s else {}))
+    def opraveny(self):
+        """text, ktorý človek pred kliknutím na Poslať opravil v okne"""
+        n = self.oprava(self.neiste) if self.neiste else None
+        if n: self.zlyhalo, self.neiste = n if self.zlyhalo == self.neiste else self.zlyhalo, n
+        return self.neiste
     def odosli(self, kliknute=True):
         if self.rozh:      # potvrdil tlačidlom vetu s neistým hlasom
-            t = self.neiste
+            t = self.opraveny()
             if t:
                 try: uloz(t, self.kam, "_rozhovor_potvrdene")
                 except OSError as e: return self.neslo(t, e)
                 self.vybav(); self.rozh, self.odoslane = "premyslam", self.cas(); self.cink = self.naposledy = self.odoslane; self.hlas(stav="premyslam", neiste=self.neiste, sprava="", posledne=t, zvuk="Tink")
             return
         if not self.zapis:
-            t = self.neiste
-            if t and kliknute:
+            t = self.opraveny() if kliknute else ""
+            if t:
                 try: s = odovzdaj(t, self.kam, "_potvrdene")
                 except OSError as e: return self.neslo(t, e)
                 self.vybav(); self.hlas(stav="pocuvam", neiste=self.neiste, sprava=s, posledne=t, zvuk="Glass")
@@ -311,6 +356,7 @@ class Diktat:
             self.neiste = t; print(f"diktát nepotvrdený, zhoda spolu {z:.2f}{', v ňom neistý úsek' if cudzi else ''}", file=sys.stderr, flush=True)
             return self.hlas(stav="pocuvam", text="", neiste=t, sprava=T("Nie som si istý, že hovoríš ty. Ak áno, klikni Poslať."), zvuk="Funk")
         if not re.search(r"\w", t): return self.hlas(stav="pocuvam", text="", sprava=T("Nič som nezapísal."), zvuk="Funk")
+        if nast("kontrola", False) and self.kam.name != "diktaty": return self.nechaj(t, T("Prečítaj si text, oprav ho a klikni Poslať."), "Glass")      # Windows má vlastné okno bez opráv
         try: s = odovzdaj(t, self.kam); self.hlas(stav="pocuvam", text="", sprava=s + (" " + T("Vynechané úseky s cudzím hlasom: {0}.", self.vyn) if self.vyn else ""), posledne=t, zvuk=self.hotovo())
         except OSError as e: self.neslo(t, e)
     def zahod(self):
@@ -445,8 +491,8 @@ def umlc(): subprocess.Popen([sys.executable, str(KOREN / "odpoved/povedz_odpove
 SKOK = .5
 
 class Modul:
-    """Spoločné jadro pre Mac aj Windows: ramec() dostáva zvuk z mikrofónu, slucka() prepisuje, prikaz() = odosli | zahod | nauc | rozhovor | koniec."""
-    def __init__(self, P0, hlas, kam, hovori=lambda: False, denn=lambda *a: None, ladenie=False, agent=lambda: False, stop=None):
+    """Spoločné jadro pre Mac aj Windows: ramec() dostáva zvuk z mikrofónu, slucka() prepisuje, prikaz() = diktuj | odosli | zahod | nauc | rozhovor | koniec."""
+    def __init__(self, P0, hlas, kam, hovori=lambda: False, denn=lambda *a: None, ladenie=False, agent=lambda: False, stop=None, lic=None):
         """agent() = hovorí práve agent (nie film); stop() ho umlčí. Bez stop sa do reči skočiť nedá."""
         self.agent, self.stop, self.sk, self.skn, self.skz, self.skoc_od = agent, stop, [], 0, 0, 0
         self.hlas, self.hovori, self.denn, self.lad = hlas, hovori, denn, ladenie; self.f, self.v, self.h, self.okno = queue.Queue(), Vety(), vzorka(), [0, 0]; self.do = self.zac = 0; self.U = []; self.pam, self.konci, self.nedok = {}, None, None
@@ -455,7 +501,14 @@ class Modul:
             t = P0(x, kr)
             if ladenie: denn(f"prepis {len(x)/SR:.1f} s, hlasitosť {np.sqrt(np.mean(x*x))*32768:.0f}, nápoveda {int(kr)}, slov {len(t.split())}")
             return t
-        self.P0 = P0; self.d = Diktat(P, hlas, kam); self.d.ozvi, self.d.hotovo, self.d.kod, self.d.odloz, self.chyb = self.ozvi, self.hotovo, P0.hlas, self.odloz, 0
+        self.P0 = P0; self.d = Diktat(P, hlas, kam); self.d.ozvi, self.d.hotovo, self.d.kod, self.d.odloz, self.chyb = self.ozvi, self.hotovo, P0.hlas, self.odloz, 0; self.d.oprava = self.oprava; self.lic = lic; self.d.dovod = self.dovod
+    def dovod(self):
+        """Demo a licencia (demo.py); lic = None pri vlastnej inštalácii autora a v testoch. Pri nečakanej chybe sa diktovať dá, chyba je v zázname."""
+        if self.lic is None: return ""
+        try: n = self.lic.zmena()
+        except Exception as e: self.denn("licencia:", type(e).__name__, str(e)[:120]); return ""
+        if n: self.hlas(licencia=n)
+        import demo; return "" if self.lic.p["smie"] else demo.sprava(self.lic.p, T)
     def hotovo(self):
         if self.v.buf or not self.f.empty(): return "Tink"
         if okno_jazyk() != "sk" or not (MOD / "zvuky/hotovo.wav").exists(): return "Glass"
@@ -479,6 +532,12 @@ class Modul:
         p = MOD / "nedokoncene.txt"
         if t: d = p.with_suffix(".cast"); d.write_text(t + "\n", encoding="utf-8"); os.replace(d, p)
         else: p.unlink(missing_ok=True)
+    def oprava(self, povodny):
+        """uprava.json zapisuje okno tesne pred Poslať; platí iba pre text, ktorý je v okne práve teraz"""
+        p = MOD / "uprava.json"
+        try: o = json.loads(p.read_text("utf-8")); p.unlink()
+        except (OSError, ValueError): return None
+        t = o.get("text") if isinstance(o, dict) and o.get("povodny") == povodny else None; return t.strip() if isinstance(t, str) and re.search(r"\w", t) else None
     def obnov(self):
         """text, ktorý ostal z minula (najviac deň starý), ponúkne na odoslanie"""
         p = MOD / "nedokoncene.txt"
@@ -522,6 +581,7 @@ class Modul:
         if not self.d.kod.nauceny and getattr(self.d.kod, "moze", True): self.f.put("nauc")      # prvé spustenie: najprv sa naučí jeho hlas
         upr = 0; self.obnov()
         while True:
+            self.dovod()      # oknu povie nový stav po polnoci aj po vložení kľúča
             if time.time() - upr > 3600:
                 upr = time.time()
                 try: n = uprac([self.d.kam] if self.d.kam.name == "diktaty" or samostatna() else [])
@@ -548,15 +608,21 @@ class Modul:
                 if blizko is not None: self.denn(f"úsek po hláske: začal {blizko:+.2f} s, podobnosť {p:.2f}")
                 self.d.usek(x, p > PRAH and blizko < .25, dalej)      # človek na hlásku odpovie najskôr po pol sekunde, ozvena príde hneď
 
+def licencia(denn=lambda *a: None):
+    """licencovanie tohto počítača, None pri vlastnej inštalácii autora"""
+    if not samostatna(): return None
+    try: import demo; return demo.tento()
+    except Exception as e: denn("licencia:", type(e).__name__, str(e)[:120]); return None
+
 def main():
     def hlas(**u):
         if u.get("zvuk") == "hotovo": del u["zvuk"]; subprocess.Popen(["/usr/bin/afplay", str(MOD / "zvuky/hotovo.wav")], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         posli(**u)
     posli = lambda **u: (sys.stdout.write(json.dumps(u, ensure_ascii=False) + "\n"), sys.stdout.flush())
     denn = lambda *a: print(time.strftime("%H:%M:%S"), *a, file=sys.stderr, flush=True)
-    hlas(stav="pripravujem"); m = Modul(Vzdialeny(lambda z: hlas(sprava=T("Zobúdzam sa, chvíľu to trvá.") if z else "")), hlas, KOREN / "prijate", hovori_claude, denn, bool(os.environ.get("MAYDAY_LADENIE")), hovori_agent, umlc if (KOREN / "odpoved/povedz_odpoved.py").exists() else None); m.d.smie_rozhovor, m.d.iba_moment, m.d.subor = True, iba_moment, subor      # ani ladenie nepíše do chyby.log, čo počul
-    signal.signal(signal.SIGTERM, lambda *_: (m.zachran(), os._exit(0)))
-    for z, u in ((signal.SIGUSR1, "odosli"), (signal.SIGUSR2, "zahod"), (signal.SIGHUP, "nauc"), (signal.SIGWINCH, "rozhovor")): signal.signal(z, lambda *_, u=u: m.prikaz(u))
+    hlas(stav="pripravujem"); m = Modul(Vzdialeny(lambda z: hlas(sprava=T("Zobúdzam sa, chvíľu to trvá.") if z else "")), hlas, KOREN / "prijate", hovori_claude, denn, bool(os.environ.get("MAYDAY_LADENIE")), hovori_agent, umlc if (KOREN / "odpoved/povedz_odpoved.py").exists() else None, licencia(denn)); m.d.smie_rozhovor, m.d.iba_moment, m.d.subor = True, iba_moment, subor      # ani ladenie nepíše do chyby.log, čo počul
+    signal.signal(signal.SIGTERM, lambda *_: (m.zachran(), denn("prepis skončil na pokyn okna"), os._exit(0)))
+    for z, u in ((signal.SIGUSR1, "odosli"), (signal.SIGUSR2, "zahod"), (signal.SIGHUP, "nauc"), (signal.SIGWINCH, "rozhovor"), (signal.SIGINFO, "diktuj")): signal.signal(z, lambda *_, u=u: m.prikaz(u))
     def citaj():
         while len(b := sys.stdin.buffer.read(RAM * 2)) == RAM * 2: m.ramec(np.frombuffer(b, np.int16))
         m.prikaz("koniec")

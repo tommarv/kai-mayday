@@ -1,4 +1,4 @@
-KAI Mayday pre Mac, skúšobná verzia 1.11.0. Na inom Macu ešte nebola skúšaná. Hlas autora neobsahuje.
+KAI Mayday pre Mac, skúšobná verzia 1.13.0. Na inom Macu ešte nebola skúšaná. Hlas autora neobsahuje.
 
 TREBA: čip Apple (M1 a novší), macOS 26, 8 GB miesta, internet na inštaláciu.
 
@@ -9,14 +9,16 @@ INŠTALÁCIA
 4. Povoľ mikrofón a asi pol minúty rozprávaj, naučí sa tvoj hlas.
 
 KAM IDE TEXT
-V Nastaveniach okna zvoľ Pomocník.
+Opýta sa pri prvom spustení, zmeníš to v Nastaveniach, Pomocník.
+- Schránka (predvolené): text sa skopíruje, vložíš ho cez Cmd+V kamkoľvek.
 - ChatGPT: text sa skopíruje a otvorí sa ChatGPT, tam stlač Cmd+V.
 - Claude: text sa uloží do priečinka data/prijate, odkiaľ si ho berie agent Claude Code. Bez nastaveného agenta ho nikto neprečíta a texty sa tam hromadia ako čitateľné súbory. Staré sa dajú mazať v Nastaveniach okna, Mazať texty rozhovorov.
 Kým sa nenaučí tvoj hlas, každý diktát potvrdíš tlačidlom Poslať. Keď sa odoslanie nepodarí, text ostane v okne a dá sa poslať znova.
 Hlas odpovedí v balíku nie je.
 
 LICENCIA
-Podmienky sú v LICENSE.md: 10 € za jedno zariadenie a rok. Aktivácia ani platba v tejto skúšobnej verzii ešte nie sú.
+Podmienky sú v LICENSE.md. Demo má 30 dní od prvého spustenia a vie všetko. Potom licencia: 10 € za jedno zariadenie a rok.
+Otvor Nastavenia, Licencia, skopíruj kód zariadenia alebo klikni Kúpiť licenciu. Po zaplatení dostaneš kľúč a vložíš ho tam. Kým sa kľúče nevydávajú, okno to povie.
 Cudzie súčasti a ich licencie sú v TRETIE_STRANY.md.
 
-ODSTRÁNENIE: Odinstaluj.command, je aj v priečinku s aplikáciou. Opýta sa aj na model prepisu (1,5 GB).
+ODSTRÁNENIE: Odinstaluj.command, je aj v priečinku s aplikáciou. Opýta sa aj na model prepisu (1,5 GB). Začiatok dema a licenčný kľúč v Macu ostanú.

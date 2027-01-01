@@ -6,7 +6,7 @@
 
 Say **“Mayday”**, speak, then say **“koniec”** (Slovak for “the end”). The app turns your speech into text on your own computer and passes it to an AI agent such as Claude.
 
-**Status: test version 1.11.0 for Mac.** It has not been tested on another computer yet. See the [manual](MANUAL_EN.md).
+**Status: test version 1.13.0 for Mac.** It has not been tested on another computer yet. See the [manual](MANUAL_EN.md).
 
 ## What it does
 
@@ -26,16 +26,16 @@ Say **“Mayday”**, speak, then say **“koniec”** (Slovak for “the end”
 | System | Status |
 |---|---|
 | macOS 26 or later, Apple silicon | in use |
-| Windows | test version 0.4, not yet run on Windows |
-| Android 8 or later | test version 0.1, emulator only so far |
+| Windows | test version 0.6, not yet run on Windows |
+| Android 13 or later | test version 0.3.1, emulator only so far; Slovak on the phone unverified |
 | iPhone | project prepared, not built yet |
 
 ## Privacy
 
-On Mac and Windows, audio is not stored or sent. On Android the phone transcribes it; its speech service outside the phone is used only after you agree. The finished text goes to the agent you choose. This repository contains no voice profiles or recordings.
+On Mac and Windows, audio is not stored or sent. On Android only the phone itself transcribes it. If it cannot, dictation does not start. The finished text goes to the agent you choose. This repository contains no voice profiles or recordings.
 
 ## Licence
 
-**€10 per device per year.** Sales are not open yet. See [LICENSE.en.md](LICENSE.en.md) and the [third-party list](THIRD_PARTY.en.md).
+**Free 30-day demo, then €10 per device per year.** Sales are not open yet. See [LICENSE.en.md](LICENSE.en.md) and the [third-party list](THIRD_PARTY.en.md).
 
 © 2026–2027 Marv Technologies s. r. o. All rights reserved.

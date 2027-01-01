@@ -2,6 +2,7 @@
 import sys, tempfile, numpy as np; from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent / "kod")); import mayday as M
 M.NAST = {}      # testy nezávisia od nastavenia v počítači
+M.KOREN = Path(tempfile.mkdtemp()) / "koren"; CUDZIE = []; M.skopiruj = CUDZIE.append      # ani od umiestnenia; skutočná schránka sa v testoch nikdy nemení
 def beh(vety):
     k = Path(tempfile.mkdtemp()); L = []; i = iter(vety); teraz = [""]
     d = M.Diktat(lambda x, kr: teraz[0], lambda **u: L.append(u), k)
@@ -91,7 +92,7 @@ d.rozh, c[0] = "rozhovor", 200; t[0] = "Kai, toto je dlhá veta"; d.usek(z, Fals
 M.NAST = {"jazyk": "en"}; assert M.pred_koncom("Buy bread. Over and out.") == "Buy bread." and M.pred_koncom("Buy bread. Over.") == "Buy bread." and M.pred_koncom("The game is over") is None and M.koniec_rozhovoru("End conversation.") and M.povel("Full screen!") == "plna" and M.nedokoncena("I wanted to say that") and not M.nedokoncena("Buy bread.")
 b, _, L = beh(["Mayday.", "Buy bread.", "Over and out."]); assert b == ["Buy bread."] and L[-1]["sprava"] == "Done, sent."; assert M.T("Mám {0} z {1} s", 3, 25) == "I have 3 of 25 s"
 M.NAST = {}; assert M.T("Mám {0} z {1} s", 3, 25) == "Mám 3 z 25 s" and M.pred_koncom("Over and out") is None
-import re; K = Path(__file__).parent / "kod"; kl = {a for f in ("mayday.py", "aplikacia.swift", "ukazky.swift", "citac.swift") if (K / f).exists() for a in re.findall(r'\bT\("([^"]+)"', (K / f).read_text("utf-8"))}; kl |= {a for a in re.findall(r'T\("([^"]+)"', (K.parent / "windows/okno.py").read_text("utf-8") if (K.parent / "windows/okno.py").exists() else "")}; kl |= {a for a in re.findall(r'\("([^"]+)", "#', (K.parent / "windows/okno.py").read_text("utf-8") if (K.parent / "windows/okno.py").exists() else "")}; chy = kl - set(M.jaz("en")["texty"]); assert not chy, chy
+import re; K = Path(__file__).parent / "kod"; kl = {a for f in ("mayday.py", "demo.py", "aplikacia.swift", "ukazky.swift", "citac.swift", "licencia.swift") if (K / f).exists() for a in re.findall(r'\bT\("([^"]+)"', (K / f).read_text("utf-8"))}; kl |= {a for a in re.findall(r'T\("([^"]+)"', (K.parent / "windows/okno.py").read_text("utf-8") if (K.parent / "windows/okno.py").exists() else "")}; kl |= {a for a in re.findall(r'\("([^"]+)", "#', (K.parent / "windows/okno.py").read_text("utf-8") if (K.parent / "windows/okno.py").exists() else "")}; chy = kl - set(M.jaz("en")["texty"]); assert not chy, chy
 # skok do reči: iba so zapnutou voľbou, dvakrát po sebe jeho hlas, nie pri filme; zvuk od začiatku jeho vety ostane
 class P0: hlas = Kod2(); __call__ = lambda s, x, kr: ""
 def skok(nast, hlas, agent=True):
@@ -154,9 +155,57 @@ f.write_text("starý"); os.utime(f, (1, 1)); m = modul(); hraj(m); assert not m.
 # kým hlas nepozná, nič sa neodošle bez kliknutia, ani v rozhovore
 Kod2.nauceny = False; m = modul(); m.d.kod.moze = False; hraj(m, 1, 2, 4); assert not list(k.glob("*")) and L[-1]["neiste"] == "kúp chlieb"; hraj(m, "odosli"); assert len(list(k.glob("*"))) == 1; m.d.smie_rozhovor = True; m.d.rozhovor(); hraj(m, 2); assert len(list(k.glob("*"))) == 1 and L[-1]["neiste"]; Kod2.nauceny = True
 # samostatná inštalácia: upozorní na hromadiace sa texty a mazanie platí aj na ne
-M.KOREN = T1 / "data"; q = M.KOREN / "prijate"; [M.odovzdaj("x", q) for _ in range(3)]; assert "čaká" not in M.odovzdaj("x", T1 / "diktaty") and "4" in M.odovzdaj("x", q); M.MOD, M.KOREN, M.do_chatgpt = mod, kor, dc
+M.KOREN = T1 / "data"; M.NAST = {"pomocnik": "claude"}; q = M.KOREN / "prijate"; [M.odovzdaj("x", q) for _ in range(3)]; assert "čaká" not in M.odovzdaj("x", T1 / "diktaty") and "4" in M.odovzdaj("x", q); M.MOD, M.KOREN, M.do_chatgpt = mod, kor, dc
+# samostatná inštalácia bez voľby: text ide do schránky, priečinok bez agenta nikto nečíta; Windows (diktaty/) ukladá ďalej a vlastná inštalácia ostáva pri Claudovi
+SC = []; sk0 = M.skopiruj; M.skopiruj = SC.append; M.NAST = {}; assert M.pomocnik() == "claude"; M.KOREN = M.MOD / "data"; assert M.pomocnik() == "schranka"; w = Path(tempfile.mkdtemp()); assert "⌘V" in M.odovzdaj("ahoj", w / "prijate") and SC == ["ahoj"] and not (w / "prijate").exists(); M.odovzdaj("x", w / "diktaty"); assert len(list((w / "diktaty").glob("*.txt"))) == 1 and len(SC) == 1
+# koniec dema a licencie: nový diktát a rozhovor nezačne, rozpísaný text sa dokončí a neposlaný sa dá poslať
+import demo; M.NAST, M.MOD, M.KOREN = {"pomocnik": "claude"}, T1, T1
+class Lic:
+    def __init__(s, smie): s.a, s.p = smie, None
+    def zmena(s): n = {"smie": s.a, "stav": "demo" if s.a else "demo_koniec", "dni": 3 if s.a else 0, "poskodene": False}; r = None if n == s.p else n; s.p = n; return r
+def lmodul(smie): m = modul(); m.lic = Lic(smie); return m
+Kod2.z, Kod2.nauceny = .8, True; [q.unlink() for q in k.glob("*")]
+m = lmodul(False); hraj(m, 1, 2, 4); assert not list(k.glob("*")) and not m.d.zapis and any("Demo sa skončilo" in u.get("sprava", "") for u in L) and any(u.get("licencia", {}).get("smie") is False for u in L)
+m.d.smie_rozhovor = True; m.d.rozhovor(); assert m.d.rozh is None and "Demo sa skončilo" in L[-1]["sprava"]
+m = lmodul(True); hraj(m, 1, 2); m.lic.a = False; hraj(m, 3, 4); assert [q.read_text().strip() for q in k.glob("*")] == ["kúp chlieb a mlieko"]; hraj(m, 1); assert not m.d.zapis; m.lic.a = True; hraj(m, 1); assert m.d.zapis; m.d.zahod(); [q.unlink() for q in k.glob("*")]
+m = lmodul(False); m.d.neiste = "starý text"; m.d.odosli(); assert [q.read_text().strip() for q in k.glob("*")] == ["starý text"]; [q.unlink() for q in k.glob("*")]
+m = lmodul(True); m.d.smie_rozhovor = True; m.d.rozhovor(); m.d.takt(False, False); assert m.d.rozh == "rozhovor"; m.lic.a = False; m.d.takt(False, True); assert m.d.rozh; m.d.takt(False, False); assert m.d.rozh is None and "Demo sa skončilo" in L[-1]["sprava"]
+m.lic = type("X", (), {"zmena": lambda s: 1 / 0})(); assert m.dovod() == ""      # chyba licencovania nikoho nezablokuje
+M.KOREN, M.skopiruj = kor, sk0; M.NAST = {}; assert M.licencia() is None; M.MOD, M.KOREN = mod, kor
 # model v inom procese: nedostatok pamäte ho reštartuje a veta sa skúsi ešte raz
 v = object.__new__(M.Vzdialeny); import threading; v.zamok, v.pripraveny, v.n = threading.RLock(), True, 0
 class Pr: stdin = type("I", (), {"write": lambda s, b: None, "flush": lambda s: None})(); stdout = type("O", (), {"readline": lambda s: b'{"chyba": "RuntimeError: MPS"}' if v.n == 0 else b'{"t": "ano"}'})()
 v.p = Pr(); v.spusti = lambda: None; v.ukonci = lambda: setattr(v, "n", 1); assert v.volaj("prepis", np.zeros(5))["t"] == "ano"
-print("OK", len(P) + len(Q) + 33)
+# 1.13.0: úpravy hlasom, slovník, začiatok tlačidlom, oprava pred odoslaním, zabudnutý diktát
+import json as J
+class Kod3:
+    nauceny, prah, z = True, .46, .8
+    def odtlacok(s, x): return None, len(x) / 16000
+    def zhoda(s, e): return s.z
+def dik(**nastav):
+    M.NAST = {"pomocnik": "claude", **nastav}; k = Path(tempfile.mkdtemp()) / "prijate"; k.mkdir(); L = []; t = [""]; c = [0.]; d = M.Diktat(lambda x, kr: t[0], lambda **u: L.append(u), k); d.kod, d.cas, d.prisna, d.smie_rozhovor = Kod3(), lambda: c[0], lambda: True, True; disk = [None]; d.odloz = lambda x: disk.__setitem__(0, x)
+    def hovor(*V, z=.8):
+        for v in V: d.kod.z = z; t[0] = v; c[0] += 3; d.usek(np.zeros(48000, np.float32))
+    return d, L, c, hovor, lambda: [q.read_text()[:-1] for q in sorted(k.glob("*.txt"))], disk
+d, L, c, hovor, von, disk = dik(); hovor("Mayday kúp chlieb.", "Nový riadok.", "Kúp mlieko.", "Nový odsek", "Zavolaj mame. Zavolaj otcovi.", "Zmaž poslednú vetu.", "Koniec."); assert von() == ["kúp chlieb.\nKúp mlieko.\n\nZavolaj mame."], von()
+hovor("Mayday napíš nový riadok do zmluvy.", "Zmaž poslednú vetu", "Zmaž poslednú vetu", "Koniec"); assert len(von()) == 1 and "Nič som" in L[-1]["sprava"] and any("Nie je čo" in u.get("sprava", "") for u in L)      # povel uprostred vety je text; prázdny diktát nič nepošle
+hovor("Mayday platí nový riadok v zmluve koniec"); assert von()[-1] == "platí nový riadok v zmluve"
+M.NAST["slovnik"] = {"ja blko": "Jablko", "kai": "KAI Mayday", "zlý": 5, "": "x"}; hovor("Mayday Ja  blko a Kai, nie kaiser.", "koniec"); assert von()[-1] == "Jablko a KAI Mayday, nie kaiser.", von()[-1]
+for zle in ([1], "x", None, {}): M.NAST["slovnik"] = zle; assert M.slovnik("Kai") == "Kai"
+M.NAST = {"jazyk": "en"}; assert M.uprava("New line.") == "riadok" and M.uprava("Delete the last sentence") == "spat" and M.uprava("nový riadok") is None
+# tlačidlo: prvá veta potrebuje tú istú zhodu ako Mayday (0,52), cudzia sa vynechá; druhé stlačenie odošle
+d, L, c, hovor, von, disk = dik(); d.diktuj(); assert d.zapis; hovor("cudzia veta", z=.48); assert not d.skore and not d.text(); hovor("Kúp chlieb."); hovor("a mlieko", z=.48); d.diktuj(); assert von() == ["Kúp chlieb. a mlieko"] and not d.zapis
+d.diktuj(); hovor("Podobný hlas.", z=.6); hovor("Koniec", z=.6); assert len(von()) == 1 and L[-1]["neiste"] == "Podobný hlas."      # prísna kontrola platí aj po tlačidle
+# neistý text ostáva v okne, aj keď medzitým zaznie cudzí hlas; nový diktát ho nahradí
+hovor("Mayday", z=.1); assert L[-1]["stav"] == "pocuvam" and L[-1]["neiste"] == "Podobný hlas."; hovor("Mayday"); assert not d.neiste; d.zahod()
+d.dovod = lambda: "koniec dema"; d.diktuj(); assert not d.zapis and L[-1]["sprava"] == "koniec dema"; d.dovod = lambda: ""; d.rozhovor(); d.diktuj(); assert d.rozh and not d.zapis
+# oprava pred odoslaním: text čaká aj na disku, odíde opravený
+d, L, c, hovor, von, disk = dik(kontrola=True); hovor("Mayday kúp chleba", "koniec"); assert not von() and disk[0] == L[-1]["neiste"] == "kúp chleba"; d.oprava = lambda p: "Kúp chlieb." if p == "kúp chleba" else None; d.odosli(); assert von() == ["Kúp chlieb."] and disk[0] == "" and not d.neiste
+hovor("Mayday druhý text", "koniec"); d.oprava = lambda p: "Druhý opravený."; kam, d.kam = d.kam, Path("/dev/null/x"); d.odosli(); assert d.neiste == d.zlyhalo == disk[0] == "Druhý opravený."; d.kam = kam; d.oprava = lambda p: None; d.odosli(); assert von()[-1] == "Druhý opravený." and not d.zlyhalo
+mo, M.MOD = M.MOD, Path(tempfile.mkdtemp()); m = object.__new__(M.Modul); f = M.MOD / "uprava.json"
+for o, v in (({"povodny": "a", "text": " b "}, "b"), ({"povodny": "iné", "text": "b"}, None), ({"povodny": "a", "text": " . "}, None), ([1], None), ({"povodny": "a", "text": 3}, None)): f.write_text(J.dumps(o)); assert m.oprava("a") == v and not f.exists()
+assert m.oprava("a") is None; f.write_text("{"); assert m.oprava("a") is None; M.MOD = mo
+# zabudnutý diktát: po troch minútach ticha sa skončí a text čaká; kým hovorí, beží ďalej
+d, L, c, hovor, von, disk = dik(); hovor("Mayday kúp chlieb."); c[0] += 170; d.takt(False, True); c[0] += 170; d.takt(False, False); assert d.zapis; c[0] += 20; d.takt(False, False); assert not d.zapis and not von() and L[-1]["neiste"] == "kúp chlieb." == disk[0]; hovor("Reč v miestnosti."); assert not von(); d.odosli(); assert von() == ["kúp chlieb."]
+d.diktuj(); c[0] += 200; d.takt(False, False); assert not d.zapis and not d.neiste and "Tri minúty" in L[-1]["sprava"]; M.NAST = {}
+print("OK", len(P) + len(Q) + 52)

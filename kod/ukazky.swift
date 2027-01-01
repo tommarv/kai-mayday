@@ -71,7 +71,7 @@ struct Cudzia: View { let c: String
     @Published var plna = false { didSet { if plna != oldValue { Self.obrazovka(plna) } } }
     var dlazdice: [Dlazdica] { polozky.map { Dlazdica(u: $0) } }
     var teraz: Dlazdica? { dlazdice.first { $0.id == vybrana } }
-    @Published var slova = false
+    @Published var slova = false; @Published var slovnik = false
     var naText: (String) -> Void = { _ in }
     /// samotný text sa otvorí hneď na čítanie, pri ukážke s viacerými súbormi až po výbere
     func otvor(_ d: Dlazdica) { if let c = d.c, Druh(c) == .text, jeTu(c), d.volby.count == 1 { zavri(); return naText(c) }; vybrana = d.id; vyber(d.c) }

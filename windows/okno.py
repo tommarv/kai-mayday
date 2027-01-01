@@ -5,7 +5,7 @@ KOREN = Path(__file__).resolve().parent; WIN = sys.platform == "win32"
 os.environ.setdefault("XDG_CACHE_HOME", str(KOREN / "model"))      # model prepisu ostáva v priečinku aplikácie
 if sys.stdout is None or sys.stderr is None: sys.stdout = sys.stderr = open(KOREN / "chyby.log", "w", encoding="utf-8", buffering=1)      # pythonw nemá konzolu
 sys.path.insert(0, str(KOREN / "mayday/kod"))
-import numpy as np, mayday as M; from mayday import T
+import numpy as np, demo, mayday as M; from mayday import T
 NASTAV = M.MOD / "nastavenia.json"      # to isté nastavenie číta aj jadro
 ZVUKY = {"Tink": "SystemAsterisk", "Glass": "SystemExclamation", "Funk": "SystemQuestion", "Basso": "SystemHand"}
 NADPIS = {"vypnute": ("Vypnuté, nepočúvam", "#888888"), "pripravujem": ("Pripravujem sa, chvíľu to trvá", "#e08a00"), "pocuvam": ("Čakám na slovo {0}", "#1f9d3a"), "zapisujem": ("Zapisujem, na konci povedz „{0}“", "#d62828"), "ucim": ("Učím sa tvoj hlas", "#2266dd"), "chyba": ("Nepočúvam", "#e08a00")}
@@ -103,7 +103,14 @@ class Aplikacia:
     def __init__(self, sys_, schranka, prepis=None, mikrofon=Mikrofon):
         self.s, self.schranka, self.prepis, self.Mik = sys_, schranka, prepis, mikrofon; self.rad = queue.Queue(); self.stav, self.text, self.sprava, self.posledne = "vypnute", "", "", ""; self.uroven, self.zhoda, self.sedi = 0., None, False
         self.neiste, self.caka = "", None; self.m = self.mik = self.cudzie = None; self.beh = 0; self.nacitava = threading.Lock()
-        self.enter = bool(M.nast("enter", False))
+        self.enter = bool(M.nast("enter", False)); self.lic, self.licencia = M.licencia(lambda *x: print(*x, file=sys.stderr, flush=True)), None      # lic = None: nekontroluje sa
+        if self.lic: self.obnov_licenciu()
+    def obnov_licenciu(self):
+        try: self.licencia = self.lic.stav()
+        except Exception as e: print("licencia:", type(e).__name__, e, file=sys.stderr, flush=True)
+    def kluc(self, k):
+        """vloží licenčný kľúč a vráti vetu do okna; jadro ho zbadá samo"""
+        self.licencia = s = self.lic.vloz(k); return {"plati": T("Licencia platí do {0}.", s["do"]), "ine_zariadenie": T("Tento kľúč patrí inému zariadeniu."), "skoncila": T("Platnosť tohto kľúča sa už skončila."), "nevydavame": T("Kľúče sa v tejto verzii ešte nevydávajú.")}.get(s["kluc"], T("Kľúč nesedí. Skontroluj, či je skopírovaný celý."))
     def uloz(self, k, v):
         try: n = json.loads(NASTAV.read_text("utf-8"))
         except (OSError, ValueError): n = {}
@@ -118,7 +125,7 @@ class Aplikacia:
             with self.nacitava:      # aj keď niekto kliká, model sa načíta iba raz
                 if self.prepis is None: self.prepis = M.whisper_prepis()
             if beh != self.beh: return
-            m = M.Modul(self.prepis, hlas, KOREN / "diktaty", denn=lambda *a: print(time.strftime("%H:%M:%S"), *a, file=sys.stderr, flush=True)); self.m = m; self.mik = self.Mik(m.ramec, lambda t: hlas(chyba=t)); self.mik.start(); hlas(stav="pocuvam", sprava="" if self.prepis.zar != "cpu" else T("Bez grafickej karty NVIDIA bude prepis pomalší.")); m.slucka()
+            m = M.Modul(self.prepis, hlas, KOREN / "diktaty", denn=lambda *a: print(time.strftime("%H:%M:%S"), *a, file=sys.stderr, flush=True), lic=M.licencia(lambda *a: print(*a, file=sys.stderr, flush=True))); self.m = m; self.mik = self.Mik(m.ramec, lambda t: hlas(chyba=t)); self.mik.start(); hlas(stav="pocuvam", sprava="" if self.prepis.zar != "cpu" else T("Bez grafickej karty NVIDIA bude prepis pomalší.")); m.slucka()
         except Exception as e:
             import traceback; traceback.print_exc(); hlas(chyba=T("Prepis sa zastavil: {0}. Podrobnosti sú v chyby.log.", e))
     def vypni(self, sprava="", stav="vypnute"):
@@ -138,6 +145,7 @@ class Aplikacia:
             except queue.Empty: return
             if beh != self.beh: continue
             if "chyba" in u: self.s.zvuk("Basso"); self.vypni(u["chyba"], "chyba"); continue
+            if "licencia" in u: self.licencia = u["licencia"]; continue
             if "uroven" in u: self.uroven = u["uroven"]; continue
             if "zhoda" in u: self.zhoda, self.sedi = u["zhoda"], u["sedi"]; continue
             self.neiste = u.get("neiste", "" if "stav" in u else self.neiste); self.stav = u.get("stav", self.stav); self.text = u.get("text", self.text); self.sprava = u.get("sprava", self.sprava)
@@ -156,6 +164,20 @@ class Aplikacia:
 
 # čo vie Whisper a oddeľuje slová medzerou
 RECI = dict(x.split(":") for x in "af:afrikaans ar:arabic az:azerbaijani be:belarusian bg:bulgarian bs:bosnian ca:catalan cs:czech cy:welsh da:danish de:german el:greek en:english es:spanish et:estonian eu:basque fa:persian fi:finnish fr:french gl:galician he:hebrew hi:hindi hr:croatian hu:hungarian hy:armenian id:indonesian is:icelandic it:italian ka:georgian kk:kazakh ko:korean lt:lithuanian lv:latvian mk:macedonian ms:malay nl:dutch no:norwegian pl:polish pt:portuguese ro:romanian ru:russian sk:slovak sl:slovenian sq:albanian sr:serbian sv:swedish sw:swahili ta:tamil tl:tagalog tr:turkish uk:ukrainian ur:urdu vi:vietnamese".split())
+def mail(kod):
+    """predvyplnený e-mail; odošle ho až človek"""
+    from urllib.parse import quote; return "mailto:info@marvtechnologies.sk?subject=" + quote(T("KAI Mayday: licencia")) + "&body=" + quote("\r\n\r\n".join((T("Dobrý deň, chcem licenciu KAI Mayday na rok."), T("Kód zariadenia: {0}", kod), T("Meno alebo firma:") + " ")))
+def podmienky(): return "https://marv.sk/kai-mayday/" + ("podmienky" if M.okno_jazyk() == "sk" else "terms") + ".html"
+def licencia_okno(r, a, schranka, F):
+    import tkinter as tk, webbrowser; from tkinter import ttk
+    a.obnov_licenciu(); w = tk.Toplevel(r); w.title(T("Licencia")); w.resizable(False, False); w.transient(r); f = ttk.Frame(w, padding=16); f.grid(); st = {"wraplength": 400, "justify": "left"}; L = a.licencia or {"kod": "", "predaj": False}
+    veta = ttk.Label(f, font=(F, 11), **st); veta.grid(sticky="w", pady=(0, 8)); odp = ttk.Label(f, font=(F, 10, "bold"), **st)
+    def ukaz(t=""): veta.config(text=demo.sprava(a.licencia, T) if a.licencia else T("Stav licencie sa nedá zistiť.")); odp.config(text=t)
+    k = ttk.Frame(f); k.grid(sticky="w", pady=4); ttk.Label(k, text=T("Kód zariadenia")).pack(side="left"); e = ttk.Entry(k, width=22); e.insert(0, L["kod"]); e.config(state="readonly"); e.pack(side="left", padx=6); ttk.Button(k, text=T("Kopírovať"), command=lambda: (schranka(L["kod"]), ukaz(T("Skopírované.")))).pack(side="left")
+    ttk.Button(f, text=T("Kúpiť licenciu, 10 € na rok") if L["predaj"] else T("Napísať nám o licenciu"), command=lambda: webbrowser.open(mail(L["kod"]))).grid(sticky="w", pady=(8, 2)); ttk.Button(f, text=T("Obchodné podmienky"), command=lambda: webbrowser.open(podmienky())).grid(sticky="w", pady=2); ttk.Label(f, text=T("Otvorí sa e-mail na info@marvtechnologies.sk s kódom zariadenia. Odošleš ho sám, aplikácia nič neposiela."), font=(F, 9), foreground="#777777", **st).grid(sticky="w")
+    if L["predaj"]: ttk.Label(f, text=T("Licenčný kľúč")).grid(sticky="w", pady=(12, 2)); v = tk.Text(f, width=50, height=3, font=("Consolas" if WIN else "Menlo", 10), wrap="char"); v.grid(sticky="w"); ttk.Button(f, text=T("Vložiť kľúč"), command=lambda: ukaz(a.kluc(v.get("1.0", "end")))).grid(sticky="w", pady=6)
+    else: ttk.Label(f, text=T("Kľúče sa v tejto verzii ešte nevydávajú."), foreground="#777777").grid(sticky="w", pady=(12, 2))
+    odp.grid(sticky="w"); ttk.Button(f, text=T("Zavrieť"), command=w.destroy).grid(sticky="e", pady=(8, 0)); ukaz(); return w
 def okno(s=None):
     import tkinter as tk; from tkinter import ttk, messagebox
     if WIN:
@@ -197,11 +219,14 @@ def okno(s=None):
     for t, v in ((T("Začiatok"), z1), (T("Koniec"), z2)): ttk.Label(sf, text=t).pack(side="left"); ttk.Entry(sf, textvariable=v, width=13).pack(side="left", padx=(4, 10))
     ttk.Button(sf, text=T("Uložiť"), command=slova).pack(side="left"); ukaz()
     b1, b2, b3 = ttk.Button(b), ttk.Button(b, text=T("Zahodiť"), command=lambda: a.prikaz("zahod")), ttk.Button(b, command=lambda: a.zapni() if a.stav in ("vypnute", "chyba") else a.vypni()); b3.pack(side="right")
+    lf = ttk.Frame(p); lf.grid(row=14, column=0, sticky="ew", pady=(4, 0)); lt = tk.Label(lf, font=(F, 9), anchor="w", justify="left", wraplength=290); lt.pack(side="left")
+    if a.lic: ttk.Button(lf, text=T("Licencia…"), command=lambda: licencia_okno(r, a, schranka, F)).pack(side="right")
     vid, cas, znova = [None], [None], []
     def obnov():
         a.sleduj(s.u.GetAncestor(r.winfo_id(), 2) if WIN else 0); a.spracuj(); n, f = NADPIS[a.stav]; nad.config(text="●  " + T(n, M.zk()[a.stav == "zapisujem"]), fg=f); txt.config(text=a.text); spr.config(text=a.sprava); pos.config(text=T("Naposledy: {0}", a.posledne[:220]) if a.posledne and a.stav != "zapisujem" else ""); mer["value"] = a.uroven
         mik.config(text=(T("Mikrofón: {0}", a.mik.nazov) if a.mik else "") + ("" if a.zhoda is None or not a.mik else "   " + T("{0}, zhoda {1}", T("Podobný tvojmu hlasu" if a.sedi else "Iný hlas" if a.zhoda < .4 else "Neistý hlas"), f"{a.zhoda:.2f}")))
         for w, m in ((txt, a.text), (spr, a.sprava), (pos, pos["text"]), (mik, mik["text"])): w.grid() if m else w.grid_remove()
+        lt.config(text=demo.sprava(a.licencia, T) if a.licencia else "", fg="#b86200" if a.licencia and a.licencia["upozorni"] else "#777777")
         cakt.config(text=a.caka[0][:600] if a.caka else ""); cakb.config(text=T("Vložiť do: {0}", a.caka[1][1][:50]) if a.caka else ""); cak.grid() if a.caka else cak.grid_remove()
         neit.config(text=T("Neposlané: {0}", a.neiste[:160])); nei.grid() if a.neiste and a.stav != "zapisujem" else nei.grid_remove()
         if vid[0] != a.stav:

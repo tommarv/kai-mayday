@@ -6,7 +6,7 @@ Povieš **„Mayday“**, hovoríš, povieš **„koniec“**. Aplikácia rozpoz
 
 *A Slovak voice front end for AI agents on macOS. Speech recognition runs on the device.* [English](README.en.md)
 
-**Stav: skúšobná verzia 1.11.0 pre Mac.** Na cudzom počítači ešte nebola vyskúšaná. Inštalácia a používanie: [návod](NAVOD.md), [manual in English](MANUAL_EN.md).
+**Stav: skúšobná verzia 1.13.0 pre Mac.** Na cudzom počítači ešte nebola vyskúšaná. Inštalácia a používanie: [návod](NAVOD.md), [manual in English](MANUAL_EN.md).
 
 ## Čo vie
 
@@ -28,13 +28,13 @@ Povieš **„Mayday“**, hovoríš, povieš **„koniec“**. Aplikácia rozpoz
 | Systém | Stav |
 |---|---|
 | macOS 26 a novší, Apple Silicon | používa sa |
-| Windows | skúšobná verzia 0.4, na Windows ešte nespustená |
-| Android 8 a novší | skúšobná verzia 0.1, zatiaľ iba v emulátore |
+| Windows | skúšobná verzia 0.6, na Windows ešte nespustená |
+| Android 13 a novší | skúšobná verzia 0.3.1, zatiaľ iba v emulátore; slovenčina v telefóne neoverená |
 | iPhone | projekt pripravený, ešte nezostavený |
 
 ## Súkromie
 
-Na Macu a vo Windows sa zvuk neukladá ani neposiela, prepis beží v počítači. Na Androide prepisuje telefón; jeho služba mimo telefónu sa použije iba po súhlase. Hotový text ide agentovi, ktorého si zvolíš. Hlasové vzory ani nahrávky v tomto repozitári nie sú.
+Na Macu a vo Windows sa zvuk neukladá ani neposiela, prepis beží v počítači. Na Androide prepisuje iba samotný telefón. Ak to nevie, diktovanie sa nezapne. Hotový text ide agentovi, ktorého si zvolíš. Hlasové vzory ani nahrávky v tomto repozitári nie sú.
 
 ## Doplnok do Claude Code
 
@@ -46,7 +46,7 @@ KAI_MAYDAY_DIR=/cesta/k/mayday claude --plugin-dir ./plugin-claude
 
 ## Licencia
 
-**10 € za jedno zariadenie a rok.** Predaj zatiaľ nie je spustený. Podmienky sú v súbore [LICENSE.md](LICENSE.md).
+**Demo na 30 dní zadarmo, potom 10 € za jedno zariadenie a rok.** Predaj zatiaľ nie je spustený. Podmienky sú v súbore [LICENSE.md](LICENSE.md).
 
 ## Skúška a zostavenie
 
