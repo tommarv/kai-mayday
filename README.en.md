@@ -30,6 +30,8 @@ Say **“Mayday”**, speak, then say **“koniec”** (Slovak for “the end”
 | Android 13 or later | test version 0.3.1, emulator only so far; Slovak on the phone unverified |
 | iPhone, iOS 18 or later | test version 0.4, source code only; tried on an iPhone 17 Pro in Slovak |
 
+**iPhone:** [how to set up the Mayday shortcut](SHORTCUT_IPHONE.md), step by step.
+
 ## What is new on iPhone
 
 - **0.4:** the answer appears on the screen and is read aloud, without confirming it with OK.

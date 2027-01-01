@@ -32,6 +32,8 @@ Povieš **„Mayday“**, hovoríš, povieš **„koniec“**. Aplikácia rozpoz
 | Android 13 a novší | skúšobná verzia 0.3.1, zatiaľ iba v emulátore; slovenčina v telefóne neoverená |
 | iPhone, iOS 18 a novší | skúšobná verzia 0.4, iba zdrojový kód; vyskúšané na iPhone 17 Pro po slovensky |
 
+**iPhone:** [ako si nastaviť skratku Mayday](SKRATKA_IPHONE.md), krok po kroku.
+
 ## Čo je nové v iPhone verzii
 
 - **0.4:** odpoveď sa ukáže na obrazovke a prečíta nahlas, bez potvrdenia tlačidlom OK.
