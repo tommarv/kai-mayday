@@ -1,0 +1,60 @@
+<img src="web/icon.svg" width="96" alt="">
+
+# KAI Mayday
+
+Povieš **„Mayday“**, hovoríš, povieš **„koniec“**. Aplikácia rozpozná reč priamo v počítači a text odovzdá agentovi, napríklad Claude.
+
+*A Slovak voice front end for AI agents on macOS. Speech recognition runs on the device.* [English](README.en.md)
+
+**Stav: skúšobná verzia 1.11.0 pre Mac.** Na cudzom počítači ešte nebola vyskúšaná. Inštalácia a používanie: [návod](NAVOD.md), [manual in English](MANUAL_EN.md).
+
+## Čo vie
+
+- diktát a voľný rozhovor po slovensky
+- odhad, či hovorí správny človek; neistú vetu neodošle
+- otázky s tlačidlami, s možnosťou Späť
+- okno s ukážkami: text, fotky, zvuk, video a web
+- čítanie súborov txt, md, pdf, csv a kódu v okne aj nahlas
+- jazyk okna a jazyk reči zvlášť, vlastné slovo na začiatok a koniec
+
+## Čo nevie
+
+- Kontrola hlasu **nie je zámok**. Nahrávka alebo podobný hlas môže prejsť.
+- Skočiť agentovi do reči hlasom ide iba so slúchadlami. Spoľahlivo ho zastaví tlačidlo Prerušiť.
+- Živým človekom je reč overená iba po slovensky. Angličtina prešla skúškou so syntetickým hlasom.
+
+## Systémy
+
+| Systém | Stav |
+|---|---|
+| macOS 26 a novší, Apple Silicon | používa sa |
+| Windows | skúšobná verzia 0.4, na Windows ešte nespustená |
+| Android 8 a novší | skúšobná verzia 0.1, zatiaľ iba v emulátore |
+| iPhone | projekt pripravený, ešte nezostavený |
+
+## Súkromie
+
+Na Macu a vo Windows sa zvuk neukladá ani neposiela, prepis beží v počítači. Na Androide prepisuje telefón; jeho služba mimo telefónu sa použije iba po súhlase. Hotový text ide agentovi, ktorého si zvolíš. Hlasové vzory ani nahrávky v tomto repozitári nie sú.
+
+## Doplnok do Claude Code
+
+`plugin-claude/` je skúšobný doplnok 0.1. V okne KAI Mayday ukáže, že je práca hotová alebo že Claude čaká. V Claude Code zatiaľ nebol spustený, vyskúšaný je iba skript s umelými správami. Spustenie na skúšku:
+
+```bash
+KAI_MAYDAY_DIR=/cesta/k/mayday claude --plugin-dir ./plugin-claude
+```
+
+## Licencia
+
+**10 € za jedno zariadenie a rok.** Predaj zatiaľ nie je spustený. Podmienky sú v súbore [LICENSE.md](LICENSE.md).
+
+## Skúška a zostavenie
+
+Potrebuje `swiftc`, Python a balík `openai-whisper`. Zdrojáky patria do podpriečinka `mayday`. Podrobný postup je v [návode](NAVOD.md).
+
+```bash
+./postav.sh
+```
+
+---
+© 2026–2027 Marv Technologies s. r. o., všetky práva vyhradené, [licencia](LICENSE.md). Cudzie súčasti: [zoznam](TRETIE_STRANY.md).

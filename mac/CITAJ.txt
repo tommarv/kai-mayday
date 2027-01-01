@@ -1,0 +1,22 @@
+KAI Mayday pre Mac, skúšobná verzia 1.11.0. Na inom Macu ešte nebola skúšaná. Hlas autora neobsahuje.
+
+TREBA: čip Apple (M1 a novší), macOS 26, 8 GB miesta, internet na inštaláciu.
+
+INŠTALÁCIA
+1. Rozbaľ ZIP a dvakrát klikni na Instaluj.command.
+2. macOS ho prvýkrát zablokuje. Otvor Nastavenia systému, Súkromie a zabezpečenie, a dole klikni Napriek tomu otvoriť.
+3. Stiahne sa Python, knižnice a model prepisu. Na konci napíš áno, inak macOS nepodpísanú aplikáciu nespustí.
+4. Povoľ mikrofón a asi pol minúty rozprávaj, naučí sa tvoj hlas.
+
+KAM IDE TEXT
+V Nastaveniach okna zvoľ Pomocník.
+- ChatGPT: text sa skopíruje a otvorí sa ChatGPT, tam stlač Cmd+V.
+- Claude: text sa uloží do priečinka data/prijate, odkiaľ si ho berie agent Claude Code. Bez nastaveného agenta ho nikto neprečíta a texty sa tam hromadia ako čitateľné súbory. Staré sa dajú mazať v Nastaveniach okna, Mazať texty rozhovorov.
+Kým sa nenaučí tvoj hlas, každý diktát potvrdíš tlačidlom Poslať. Keď sa odoslanie nepodarí, text ostane v okne a dá sa poslať znova.
+Hlas odpovedí v balíku nie je.
+
+LICENCIA
+Podmienky sú v LICENSE.md: 10 € za jedno zariadenie a rok. Aktivácia ani platba v tejto skúšobnej verzii ešte nie sú.
+Cudzie súčasti a ich licencie sú v TRETIE_STRANY.md.
+
+ODSTRÁNENIE: Odinstaluj.command, je aj v priečinku s aplikáciou. Opýta sa aj na model prepisu (1,5 GB).

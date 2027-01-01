@@ -1,0 +1,96 @@
+{
+ "nazov": "Slovenčina",
+ "texty": {},
+ "rec": {
+  "start": [
+   "Mayday"
+  ],
+  "koniec": [
+   "koniec"
+  ],
+  "koniec_podobne": [
+   "koniek",
+   "konec",
+   "konjec",
+   "koniecz",
+   "koniac",
+   "konies",
+   "koniecc",
+   "konietz",
+   "konic",
+   "kones"
+  ],
+  "napoveda": "Mayday, koniec.",
+  "rozhovor": [
+   "rozhovor"
+  ],
+  "koniec_rozhovoru": [
+   "koniec rozhovoru",
+   "koniec rozhovor",
+   "skončiť rozhovor",
+   "skonči rozhovor",
+   "ukonči rozhovor",
+   "ukončiť rozhovor"
+  ],
+  "povely": {
+   "plna": [
+    "na celú obrazovku",
+    "celá obrazovka"
+   ],
+   "zavri": [
+    "zavri",
+    "zavri ukážku",
+    "zavri celú obrazovku"
+   ],
+   "dalsia": [
+    "ďalšia ukážka"
+   ],
+   "predosla": [
+    "predošlá ukážka",
+    "predchádzajúca ukážka"
+   ],
+   "zavri_subor": [
+    "zavri súbor"
+   ],
+   "zavri_vsetky": [
+    "zavri všetky súbory"
+   ],
+   "precitaj": [
+    "prečítaj to"
+   ],
+   "stop": [
+    "stop"
+   ]
+  },
+  "pokracuje": [
+   "že",
+   "a",
+   "aj",
+   "ale",
+   "aby",
+   "keď",
+   "lebo",
+   "pretože",
+   "alebo",
+   "ktorý",
+   "ktorá",
+   "ktoré",
+   "čo",
+   "kedy",
+   "ako",
+   "na",
+   "do",
+   "pre",
+   "s",
+   "v",
+   "o",
+   "by",
+   "sme",
+   "som"
+  ],
+  "z_ticha": [
+   "ďakujem",
+   "zdravíte"
+  ]
+ }
+}

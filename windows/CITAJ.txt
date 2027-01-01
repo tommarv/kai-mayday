@@ -1,0 +1,25 @@
+KAI Mayday pre Windows, skúšobná verzia 0.4 (na Windows ešte neodskúšaná). Nahrávky ani hlasový vzor autora neobsahuje.
+
+INŠTALÁCIA
+1. ZIP celý rozbaľ (pravý klik, Extrahovať všetko).
+2. Dvakrát klikni na Instaluj.cmd. Ak Windows varuje, zvoľ Ďalšie informácie a Napriek tomu spustiť; balík ešte nie je podpísaný.
+3. Stiahne sa niekoľko GB: Python, knižnice a model prepisu. Treba 12 GB voľného miesta a internet.
+
+POUŽITIE
+1. Pri prvom spustení rozprávaj asi pol minúty čokoľvek, naučí sa tvoj hlas.
+2. Klikni do poľa na písanie v Claude alebo ChatGPT.
+3. Povedz Mayday, počkaj na tón, povedz text a po krátkej odmlke „koniec“. Text sa vloží sám.
+Do aplikácie Claude alebo ChatGPT sa text vloží hneď. V prehliadači ho najprv uvidíš v okne Mayday a klikneš Vložiť, lebo názov karty si stránka zvolí sama. Inam sa nevkladá, text ostane v schránke (Ctrl+V).
+
+PRÍSNA KONTROLA
+Keď si program nie je istý, že hovoríš ty, text nepošle a ukáže tlačidlo Poslať. 
+
+JAZYKY
+Jazyk okna je slovenčina alebo angličtina. Jazyk reči sa volí zvlášť, predvolená je slovenčina. Anglicky sa končí „over and out“. Slovo na začiatok a koniec sa dá v okne prepísať. Iné jazyky než slovenčina a angličtina majú povely zatiaľ po anglicky.
+
+LICENCIA
+Podmienky sú v LICENSE.md: 10 € za jedno zariadenie a rok. Aktivácia ani platba v tejto skúšobnej verzii ešte nie sú. Cudzie súčasti sú v TRETIE_STRANY.md.
+
+SÚKROMIE
+Zvuk sa neukladá ani neposiela, prepis beží v počítači. Texty diktátov ostávajú v %LOCALAPPDATA%\KAI Mayday\diktaty.
+Kontrola hlasu nie je zámok: nahrávka alebo napodobenina tvojho hlasu cez ňu prejde.

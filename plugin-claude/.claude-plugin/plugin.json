@@ -1,0 +1,6 @@
+{
+  "name": "kai-mayday",
+  "version": "0.1.0",
+  "description": "Prepojí Claude Code s oknom KAI Mayday: ukáže, keď je práca hotová alebo keď Claude čaká na človeka.",
+  "author": { "name": "Marv Technologies s. r. o." }
+}

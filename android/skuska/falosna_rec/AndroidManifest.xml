@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Iba na skúšku v emulátore: rozpoznávač, ktorý nepočúva a vracia dané vety. Do telefónu nepatrí. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="skuska.rec" android:versionCode="1" android:versionName="1">
+  <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="36"/>
+  <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+  <application android:label="Falosna rec"><service android:name="skuska.Rec" android:exported="true"><intent-filter><action android:name="android.speech.RecognitionService"/></intent-filter></service></application>
+</manifest>

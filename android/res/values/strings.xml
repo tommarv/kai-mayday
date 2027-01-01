@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="widget">Tap and dictate</string>
+  <string name="zacni">Mayday</string>
+  <string name="hotovo">Done</string>
+  <string name="pripraveny">Tap Mayday and speak</string>
+  <string name="pocuvam">Listening. Finish with “over and out”.</string>
+  <string name="skontroluj">Check the text and send it</string>
+  <string name="text">Your text will be here. You can edit it.</string>
+  <string name="kopirovat">Copy</string>
+  <string name="zdielat">Other app</string>
+  <string name="precitat">Read aloud</string>
+  <string name="vymazat">Clear</string>
+  <string name="skopirovane">Copied</string>
+  <string name="niet">The %s app is not on this phone.</string>
+  <string name="prazdne">Say or type something first.</string>
+  <string name="mikrofon">Without the microphone you can only type. Allow it in phone settings.</string>
+  <string name="bezreci">This phone has no speech recognition. You can type or dictate from the keyboard.</string>
+  <string name="chyba">Speech recognition stopped (%d). Try again.</string>
+  <string name="bezbalika">This phone cannot do this language offline. Try downloading it in voice input settings.</string>
+  <string name="bezhlasu">This phone has no voice for this language.</string>
+  <string name="vtelefone">Speech is transcribed on the phone only.</string>
+  <string name="vsluzbe">The phone’s speech service transcribes it, audio may go to its server.</string>
+  <string name="otazka">This phone cannot transcribe this language by itself</string>
+  <string name="otazka2">I can use the phone’s speech service, usually from Google. The audio may be sent to its server. Do you agree?</string>
+  <string name="ano">I agree</string>
+  <string name="nie">No</string>
+  <string name="rec">Speech: Slovak</string>
+  <string name="recen">Speech: English</string>
+  <string name="pridaj">You can add a Mayday button to your home screen from the widgets.</string>
+  <string name="komu">Where to send the text</string>
+  <string name="agent">Assistant: %s</string>
+  <string name="posli">Send to %s</string>
+</resources>

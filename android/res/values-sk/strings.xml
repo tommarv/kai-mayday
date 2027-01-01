@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="widget">Ťukni a diktuj</string>
+  <string name="zacni">Mayday</string>
+  <string name="hotovo">Koniec</string>
+  <string name="pripraveny">Ťukni na Mayday a hovor</string>
+  <string name="pocuvam">Počúvam. Na konci povedz „koniec“.</string>
+  <string name="skontroluj">Skontroluj text a pošli ho</string>
+  <string name="text">Tu bude tvoj text. Dá sa aj opraviť.</string>
+  <string name="kopirovat">Kopírovať</string>
+  <string name="zdielat">Iná aplikácia</string>
+  <string name="precitat">Prečítať</string>
+  <string name="vymazat">Vymazať</string>
+  <string name="skopirovane">Skopírované</string>
+  <string name="niet">Aplikácia %s v telefóne nie je.</string>
+  <string name="prazdne">Najprv niečo povedz alebo napíš.</string>
+  <string name="mikrofon">Bez mikrofónu sa dá iba písať. Povolíš ho v nastaveniach telefónu.</string>
+  <string name="bezreci">Telefón nemá rozpoznávanie reči. Dá sa písať alebo diktovať z klávesnice.</string>
+  <string name="chyba">Rozpoznanie reči sa zastavilo (%d). Skús to znova.</string>
+  <string name="bezbalika">Telefón nevie tento jazyk sám. Skús ho stiahnuť v nastaveniach hlasového zadávania.</string>
+  <string name="bezhlasu">Telefón nemá hlas pre tento jazyk.</string>
+  <string name="vtelefone">Reč sa prepisuje iba v telefóne.</string>
+  <string name="vsluzbe">Reč prepisuje služba telefónu, zvuk môže odísť na jej server.</string>
+  <string name="otazka">Tento telefón nevie prepísať reč sám v zvolenom jazyku</string>
+  <string name="otazka2">Môžem použiť službu reči v telefóne, zvyčajne od Googlu. Zvuk pritom môže odísť na jej server. Súhlasíš?</string>
+  <string name="ano">Súhlasím</string>
+  <string name="nie">Nie</string>
+  <string name="rec">Reč: slovenčina</string>
+  <string name="recen">Reč: angličtina</string>
+  <string name="pridaj">Tlačidlo Mayday si môžeš pridať na plochu medzi widgety.</string>
+  <string name="komu">Komu posielať text</string>
+  <string name="agent">Pomocník: %s</string>
+  <string name="posli">Poslať do %s</string>
+</resources>
