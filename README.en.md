@@ -30,7 +30,7 @@ Say **“Mayday”**, speak, then say **“koniec”** (Slovak for “the end”
 | Android 13 or later | test version 0.3.1, emulator only so far; Slovak on the phone unverified |
 | iPhone, iOS 18 or later | test version 0.6, source code only; tried on an iPhone 17 Pro in Slovak |
 
-**iPhone:** [how to set up the Claude shortcut](iphone/SKRATKA_CLAUDE.md#mayday-shortcut-for-claude) and [how to start it by saying Mayday](SHORTCUT_IPHONE.md).
+**iPhone:** [how to set up the Claude shortcut and start it by saying Mayday](SHORTCUT_IPHONE.md).
 
 ## What is new on iPhone
 

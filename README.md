@@ -32,7 +32,7 @@ Povieš **„Mayday“**, hovoríš, povieš **„koniec“**. Aplikácia rozpoz
 | Android 13 a novší | skúšobná verzia 0.3.1, zatiaľ iba v emulátore; slovenčina v telefóne neoverená |
 | iPhone, iOS 18 a novší | skúšobná verzia 0.6, iba zdrojový kód; vyskúšané na iPhone 17 Pro po slovensky |
 
-**iPhone:** [ako nastaviť skratku pre Claude](iphone/SKRATKA_CLAUDE.md) a [ako ju spúšťať slovom Mayday](SKRATKA_IPHONE.md).
+**iPhone:** [ako nastaviť skratku pre Claude a spúšťať ju slovom Mayday](SKRATKA_IPHONE.md).
 
 ## Čo je nové v iPhone verzii
 
