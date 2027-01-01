@@ -41,13 +41,20 @@ def podpis_sedi(verejny, data, podpis):
     w = pow(s, -1, N); e = int.from_bytes(hashlib.sha256(data).digest(), "big"); X = _sucet(_krat(e * w % N, G), _krat(r * w % N, Q))
     return X is not None and X[0] % N == r
 
+def kupeny(kluc):
+    """Kúpený kľúč KAI-XXXXX-XXXXX-XXXXX-XXXXX. Sám nič neodomkne: stránka marvtechnologies.sk ho priradí k zariadeniu a vráti licenciu KAI1-…"""
+    return bool(re.fullmatch(r"KAI[A-Z2-7]{20}", re.sub(r"[\s\-–—]", "", kluc).upper()))
+def aktivacia(kluc, kod, sk=True):
+    """Stránka na overenie. Údaje sú za #, preto sa v adrese na server neposielajú. Pošle ich až tlačidlo na nej."""
+    return f"https://marvtechnologies.sk/kai-mayday/{'aktivuj' if sk else 'activate'}.html#kod={kod}&kluc=KAI-{delene(re.sub(r'[^A-Z2-7]', '', kluc.upper())[3:], 5)}"
+
 def over(kluc, kod, verejny, dnes=None):
-    """(stav, posledný platný deň); stav: plati | skoncila | ine_zariadenie | neplatny"""
+    """verejny = 64 B autora, za nimi môže byť 64 B kľúča webu. Vráti (stav, posledný platný deň); stav: plati | skoncila | ine_zariadenie | neplatny"""
     try:
         k = re.sub(r"[\s\-–—]", "", kluc).upper()
         if not k.startswith("KAI1"): return "neplatny", None
         b = z32(k[4:]); d, p = b[:17], b[17:]
-        if len(b) != 81 or d[0] != 1 or b32(b) != k[4:] or not podpis_sedi(verejny, d, p): return "neplatny", None
+        if len(b) != 81 or d[0] != 1 or b32(b) != k[4:] or not any(podpis_sedi(verejny[i:i + 64], d, p) for i in range(0, len(verejny), 64)): return "neplatny", None
         do = ZAC + timedelta(days=int.from_bytes(d[1:3], "big"))
         if d[3:13] != odtlacok(kod): return "ine_zariadenie", do
         return ("plati" if (dnes or date.today()) <= do else "skoncila"), do

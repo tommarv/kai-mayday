@@ -23,10 +23,10 @@ struct Demo: Equatable {
     }
     /// Uloží sa iba platný kľúč, ktorý platí dlhšie než doterajší.
     static func vymen(_ stary: (Licencia.Stav, Int?), _ novy: (Licencia.Stav, Int?)) -> Bool { novy.0 == .plati && !(stary.0 == .plati && (stary.1 ?? 0) >= (novy.1 ?? 0)) }
-    /// 64 B zo súboru verejny.hex, inak nil: kľúče sa nevydávajú
+    /// 64 alebo 128 B zo súboru verejny.hex, inak nil: kľúče sa nevydávajú
     static func verejny(_ h: String?) -> Data? {
-        let z = Array((h ?? "").trimmingCharacters(in: .whitespacesAndNewlines).utf8); guard z.count == 128 else { return nil }; var d = Data()
-        for i in stride(from: 0, to: 128, by: 2) { guard let a = Character(UnicodeScalar(z[i])).hexDigitValue, let b = Character(UnicodeScalar(z[i + 1])).hexDigitValue else { return nil }; d.append(UInt8(a << 4 | b)) }
+        let z = Array((h ?? "").trimmingCharacters(in: .whitespacesAndNewlines).utf8); guard z.count == 128 || z.count == 256 else { return nil }; var d = Data()
+        for i in stride(from: 0, to: z.count, by: 2) { guard let a = Character(UnicodeScalar(z[i])).hexDigitValue, let b = Character(UnicodeScalar(z[i + 1])).hexDigitValue else { return nil }; d.append(UInt8(a << 4 | b)) }
         return d
     }
 }

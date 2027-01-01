@@ -55,8 +55,11 @@
   <string name="lic_ine">Tento kľúč patrí inému zariadeniu.</string>
   <string name="lic_stary">Platnosť tohto kľúča sa už skončila.</string>
   <string name="lic_zly">Kľúč nesedí. Skontroluj, či je skopírovaný celý.</string>
+  <string name="lic_over">Over kľúč na stránke a ťukni na Vrátiť sa do KAI Mayday.</string>
+  <string name="lic_raz">Kúpený kľúč sa raz overí na stránke marvtechnologies.sk. Kľúč sa zašifruje už v prehliadači, odošle sa iba jeho odtlačok a kód zariadenia. Potom platí iba v tomto zariadení.</string>
+  <string name="lic_aktivuj">https://marvtechnologies.sk/kai-mayday/aktivuj.html</string>
   <string name="lic_nie">Kľúče sa v tejto verzii ešte nevydávajú.</string>
   <string name="lic_zavri">Zavrieť</string>
   <string name="lic_podm">Obchodné podmienky</string>
-  <string name="lic_url">https://marv.sk/kai-mayday/podmienky.html</string>
+  <string name="lic_url">https://marvtechnologies.sk/kai-mayday/podmienky.html</string>
 </resources>

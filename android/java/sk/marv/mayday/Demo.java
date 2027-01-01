@@ -19,6 +19,6 @@ final class Demo {
     }
     /** 64 B zo súboru verejny.hex, alebo null: kľúče sa ešte nevydávajú */
     static byte[] verejny(String h) {
-        if (h == null || !h.trim().matches("[0-9a-fA-F]{128}")) return null; h = h.trim(); byte[] b = new byte[64]; for (int i = 0; i < 64; i++) b[i] = (byte) Integer.parseInt(h.substring(2 * i, 2 * i + 2), 16); return b;
+        if (h == null || !h.trim().matches("([0-9a-fA-F]{128}){1,2}")) return null; h = h.trim(); byte[] b = new byte[h.length() / 2]; for (int i = 0; i < b.length; i++) b[i] = (byte) Integer.parseInt(h.substring(2 * i, 2 * i + 2), 16); return b;
     }
 }

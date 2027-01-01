@@ -88,6 +88,7 @@ class Licencovanie:
         return {**v, "stav": "skoncila" if s == "skoncila" else "demo_koniec", "smie": False, "dni": 0, "do": na_datum(do) if s == "skoncila" else None, "upozorni": True, "poskodene": z is None}
     def vloz(self, k):
         """Uloží iba platný kľúč, ktorý platí dlhšie než ten doterajší: preklep ani starý kľúč z e-mailu nezoberú zaplatený čas. Vráti stav a výsledok overenia."""
+        if L.kupeny(k): return {**self.stav(), "kluc": "aktivovat" if self.verejny else "nevydavame"}
         s, do = self.over(k); t, teraz = self.over(self.ulozeny())
         if s == "plati" and not (t == "plati" and teraz >= do): Subor(self.kluc).zapis(" ".join(k.split()) + "\n")
         return {**self.stav(), "kluc": s}
@@ -117,9 +118,10 @@ def id_systemu():
         with w.OpenKey(w.HKEY_LOCAL_MACHINE, r"SOFTWARE\Microsoft\Cryptography", 0, w.KEY_READ | w.KEY_WOW64_64KEY) as k: return str(w.QueryValueEx(k, "MachineGuid")[0])
     raise OSError("číslo počítača sa nedá zistiť")
 def verejny(p=MOD / "kod/verejny.hex"):
-    try: b = bytes.fromhex(p.read_text("ascii").strip()); return b if len(b) == 64 else None
+    try: b = bytes.fromhex(p.read_text("ascii").strip()); return b if len(b) in (64, 128) else None
     except (OSError, ValueError): return None
-def vlastna(): return (MOD.parent / "odpoved").is_dir()      # rovnaké pravidlo ako KOREN v mayday.py
+BALIK = False      # mac/zabal.py a windows/zabal.py to v balíku prepnú: výnimka autora tam neplatí
+def vlastna(): return not BALIK and (MOD.parent / "odpoved").is_dir()      # rovnaké pravidlo ako KOREN v mayday.py
 def tento():
     """licencovanie tohto počítača; None pri vlastnej inštalácii autora"""
     if vlastna(): return None

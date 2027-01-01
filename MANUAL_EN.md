@@ -1,6 +1,6 @@
 # KAI Mayday, user guide
 
-Version 1.13.0 for Mac, 0.6 for Windows, 0.3.1 for Android. Po slovensky: [NAVOD.md](NAVOD.md)
+Version 1.14.0 for Mac, 0.7 for Windows, 0.4 for Android, 0.7 for iPhone. Po slovensky: [NAVOD.md](NAVOD.md)
 
 ## 1. What you need
 
@@ -38,7 +38,7 @@ This works on an iPhone 17 Pro. The yellow button should start the same shortcut
 ## 2. Installation
 
 ### Mac
-**Package:** extract `KAI_Mayday_Mac_1.13.0.zip`, open `Instaluj.command` and follow `CITAJ.txt`. The installer's messages are in Slovak. It has not been tried on another Mac yet.
+**Package:** extract `KAI_Mayday_Mac_1.14.0.zip`, open `Instaluj.command` and follow `CITAJ.txt`. The installer's messages are in Slovak. It has not been tried on another Mac yet.
 
 **From source:** install Python 3.11 first.
 
@@ -150,11 +150,15 @@ The **demo** lasts 30 days from the first start and can do everything. No accoun
 A **licence** costs €10 per device and year:
 1. Open **Settings → Licence…** (Windows and Android: the button in the window).
 2. Click **Buy a licence**. An e-mail with the device code opens and you send it yourself. The terms and conditions are linked next to it.
-3. After payment you receive a key. Paste it into the field and click **Enter key**.
+3. After payment you receive a key in the form KAI-XXXXX-XXXXX-XXXXX-XXXXX. Paste it into the field and click **Enter key**.
+4. The marvtechnologies.sk page opens. Click **Check the key**. This needs the internet once.
+5. On a phone tap **Back to KAI Mayday**. On a computer click **Copy the licence** and paste it into the same field.
+
+The first check ties the key to one device and the page refuses it on any other. The year runs from the day of the check. If you get a new phone or computer, write to info@marvtechnologies.sk.
 
 A reminder appears two weeks before the end. The licence does not renew by itself. If you enter an older key by mistake, the longer one stays.
 
-After it ends, you cannot start a new dictation or conversation. A dictation in progress is finished and everything else keeps working. The app sends nothing, it checks the key on the device. While the window says keys are not issued yet, only the demo runs.
+After it ends, you cannot start a new dictation or conversation. A dictation in progress is finished and everything else keeps working. The app itself sends nothing. Only a fingerprint of the key and the device code go to marvtechnologies.sk, and only when you click Check the key on the page. After that the licence is checked on the device alone. While the window says keys are not issued yet, only the demo runs.
 
 The demo start and the key stay on the computer after uninstalling. On a phone they are deleted with the app, so keep the key.
 

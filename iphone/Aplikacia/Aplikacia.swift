@@ -7,7 +7,7 @@ import SwiftUI
     @Environment(\.scenePhase) private var faza
     var body: some Scene {
         WindowGroup { Okno(d: d).preferredColorScheme(.dark)
-            .onOpenURL { guard $0.scheme == "kaimayday" else { return }; switch $0.host() { case "diktuj": d.zacni(); case "odoslane": d.odoslane(true); case "neodoslane": d.odoslane(false); default: break } }
+            .onOpenURL { guard $0.scheme == "kaimayday" else { return }; switch $0.host() { case "diktuj": d.zacni(); case "odoslane": d.odoslane(true); case "neodoslane": d.odoslane(false); case "licencia": d.lic.vloz($0.fragment() ?? ""); d.licOkno = true; default: break } }
             .onChange(of: Ziadost.o.diktuj, initial: true) { _, n in if n { Ziadost.o.diktuj = false; d.zacni() } } }
         .onChange(of: faza) { _, n in if n == .background { d.skonci() } else if n == .active { d.lic.obnov() } }      // na pozadí sa nepočúva
     }

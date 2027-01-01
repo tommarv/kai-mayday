@@ -6,7 +6,7 @@ Povieš **„Mayday“**, hovoríš, povieš **„koniec“**. Aplikácia rozpoz
 
 *A Slovak voice front end for AI agents on macOS. Speech recognition runs on the device.* [English](README.en.md)
 
-**Stav: skúšobná verzia 1.13.0 pre Mac.** Na cudzom počítači ešte nebola vyskúšaná. Inštalácia a používanie: [návod](NAVOD.md), [manual in English](MANUAL_EN.md).
+**Stav: skúšobná verzia 1.14.0 pre Mac.** Na cudzom počítači ešte nebola vyskúšaná. Inštalácia a používanie: [návod](NAVOD.md), [manual in English](MANUAL_EN.md).
 
 ## Čo vie
 
@@ -28,14 +28,15 @@ Povieš **„Mayday“**, hovoríš, povieš **„koniec“**. Aplikácia rozpoz
 | Systém | Stav |
 |---|---|
 | macOS 26 a novší, Apple Silicon | používa sa |
-| Windows | skúšobná verzia 0.6, na Windows ešte nespustená |
-| Android 13 a novší | skúšobná verzia 0.3.1, zatiaľ iba v emulátore; slovenčina v telefóne neoverená |
-| iPhone, iOS 18 a novší | skúšobná verzia 0.6, iba zdrojový kód; vyskúšané na iPhone 17 Pro po slovensky |
+| Windows | skúšobná verzia 0.7, na Windows ešte nespustená |
+| Android 13 a novší | skúšobná verzia 0.4, zatiaľ iba v emulátore; slovenčina v telefóne neoverená |
+| iPhone, iOS 18 a novší | skúšobná verzia 0.7, iba zdrojový kód; vyskúšané na iPhone 17 Pro po slovensky |
 
 **iPhone:** [ako nastaviť skratku pre Claude a spúšťať ju slovom Mayday](SKRATKA_IPHONE.md).
 
 ## Čo je nové v iPhone verzii
 
+- **0.7:** kúpený kľúč sa raz overí na marvtechnologies.sk a potom platí v tomto telefóne.
 - **0.6:** návod na skratku pre Claude priamo v appke, tlačidlo Otvoriť Skratky.
 - **0.5:** keď je zvolený ChatGPT, po slove „koniec“ sa text skopíruje a otvorí sa ChatGPT, naživo zatiaľ nevyskúšané. Jeho akcie v Skratkách, ktoré sme skúsili, odpoveď nevracajú. Odpoveď nahlas funguje iba s Claude.
 - **0.4:** odpoveď sa ukáže na obrazovke a prečíta nahlas, bez potvrdenia tlačidlom OK.

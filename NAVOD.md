@@ -1,6 +1,6 @@
 # KAI Mayday, návod
 
-Verzia 1.13.0 pre Mac, 0.6 pre Windows, 0.3.1 pre Android, 0.6 pre iPhone. In English: [MANUAL_EN.md](MANUAL_EN.md)
+Verzia 1.14.0 pre Mac, 0.7 pre Windows, 0.4 pre Android, 0.7 pre iPhone. In English: [MANUAL_EN.md](MANUAL_EN.md)
 
 ## 1. Čo potrebuješ
 
@@ -21,7 +21,7 @@ Android a iPhone majú skúšobnú verziu, pozri nižšie. Pre iPad a Linux apli
 ## 2. Inštalácia
 
 ### Mac
-**Balík:** rozbaľ `KAI_Mayday_Mac_1.13.0.zip`, otvor `Instaluj.command` a postupuj podľa `CITAJ.txt`. Na inom Macu ešte nebol skúšaný.
+**Balík:** rozbaľ `KAI_Mayday_Mac_1.14.0.zip`, otvor `Instaluj.command` a postupuj podľa `CITAJ.txt`. Na inom Macu ešte nebol skúšaný.
 
 **Zo zdrojových súborov:** najprv nainštaluj Python 3.11.
 
@@ -154,11 +154,15 @@ Po každej časti čítania je krátka prestávka, v nej mikrofón počuje „st
 **Licencia** stojí 10 € za jedno zariadenie a rok:
 1. Otvor **Nastavenia → Licencia…** (Windows, Android a iPhone: tlačidlo alebo riadok v okne).
 2. Klikni **Kúpiť licenciu**. Otvorí sa e-mail s kódom zariadenia, ktorý odošleš sám. Vedľa je odkaz na obchodné podmienky.
-3. Po zaplatení dostaneš kľúč. Vlož ho do poľa a klikni **Vložiť kľúč**.
+3. Po zaplatení dostaneš kľúč v tvare KAI-XXXXX-XXXXX-XXXXX-XXXXX. Vlož ho do poľa a klikni **Vložiť kľúč**.
+4. Otvorí sa stránka marvtechnologies.sk. Klikni **Overiť kľúč**. Treba na to raz internet.
+5. V telefóne ťukni na **Vrátiť sa do KAI Mayday**. V počítači klikni **Kopírovať licenciu** a vlož ju do toho istého poľa.
+
+Kľúč sa pri prvom overení priradí k jednému zariadeniu a na inom ho stránka odmietne. Rok platí odo dňa overenia. Pri novom telefóne alebo počítači napíš na info@marvtechnologies.sk.
 
 Dva týždne pred koncom sa ukáže pripomienka. Licencia sa sama nepredĺži. Keď omylom vložíš starší kľúč, ostane platiť ten dlhší.
 
-Po skončení sa nedá začať nový diktát ani rozhovor. Rozpísaný diktát sa dokončí a ostatné funguje ďalej. Aplikácia nič neposiela, kľúč overí v zariadení. Kým okno píše, že sa kľúče ešte nevydávajú, beží iba demo.
+Po skončení sa nedá začať nový diktát ani rozhovor. Rozpísaný diktát sa dokončí a ostatné funguje ďalej. Aplikácia sama nič neposiela. Na marvtechnologies.sk ide iba odtlačok kľúča a kód zariadenia, a to až keď na stránke klikneš Overiť kľúč. Potom licenciu kontroluje už iba zariadenie. Kým okno píše, že sa kľúče ešte nevydávajú, beží iba demo.
 
 Začiatok dema a kľúč ostávajú v počítači aj po odinštalovaní. V telefóne s Androidom sa s aplikáciou vymažú, preto si kľúč odlož.
 

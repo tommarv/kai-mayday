@@ -110,7 +110,9 @@ class Aplikacia:
         except Exception as e: print("licencia:", type(e).__name__, e, file=sys.stderr, flush=True)
     def kluc(self, k):
         """vloží licenčný kľúč a vráti vetu do okna; jadro ho zbadá samo"""
-        self.licencia = s = self.lic.vloz(k); return {"plati": T("Licencia platí do {0}.", s["do"]), "ine_zariadenie": T("Tento kľúč patrí inému zariadeniu."), "skoncila": T("Platnosť tohto kľúča sa už skončila."), "nevydavame": T("Kľúče sa v tejto verzii ešte nevydávajú.")}.get(s["kluc"], T("Kľúč nesedí. Skontroluj, či je skopírovaný celý."))
+        self.licencia = s = self.lic.vloz(k)
+        if s["kluc"] == "aktivovat": import webbrowser; webbrowser.open(demo.L.aktivacia(k, s["kod"], M.okno_jazyk() == "sk")); return T("Otvorila sa stránka marvtechnologies.sk. Kľúč na nej raz over a licenciu vlož sem.")
+        return {"plati": T("Licencia platí do {0}.", s["do"]), "ine_zariadenie": T("Tento kľúč patrí inému zariadeniu."), "skoncila": T("Platnosť tohto kľúča sa už skončila."), "nevydavame": T("Kľúče sa v tejto verzii ešte nevydávajú.")}.get(s["kluc"], T("Kľúč nesedí. Skontroluj, či je skopírovaný celý."))
     def uloz(self, k, v):
         try: n = json.loads(NASTAV.read_text("utf-8"))
         except (OSError, ValueError): n = {}
@@ -167,7 +169,7 @@ RECI = dict(x.split(":") for x in "af:afrikaans ar:arabic az:azerbaijani be:bela
 def mail(kod):
     """predvyplnený e-mail; odošle ho až človek"""
     from urllib.parse import quote; return "mailto:info@marvtechnologies.sk?subject=" + quote(T("KAI Mayday: licencia")) + "&body=" + quote("\r\n\r\n".join((T("Dobrý deň, chcem licenciu KAI Mayday na rok."), T("Kód zariadenia: {0}", kod), T("Meno alebo firma:") + " ")))
-def podmienky(): return "https://marv.sk/kai-mayday/" + ("podmienky" if M.okno_jazyk() == "sk" else "terms") + ".html"
+def podmienky(): return "https://marvtechnologies.sk/kai-mayday/" + ("podmienky" if M.okno_jazyk() == "sk" else "terms") + ".html"
 def licencia_okno(r, a, schranka, F):
     import tkinter as tk, webbrowser; from tkinter import ttk
     a.obnov_licenciu(); w = tk.Toplevel(r); w.title(T("Licencia")); w.resizable(False, False); w.transient(r); f = ttk.Frame(w, padding=16); f.grid(); st = {"wraplength": 400, "justify": "left"}; L = a.licencia or {"kod": "", "predaj": False}
@@ -175,7 +177,7 @@ def licencia_okno(r, a, schranka, F):
     def ukaz(t=""): veta.config(text=demo.sprava(a.licencia, T) if a.licencia else T("Stav licencie sa nedá zistiť.")); odp.config(text=t)
     k = ttk.Frame(f); k.grid(sticky="w", pady=4); ttk.Label(k, text=T("Kód zariadenia")).pack(side="left"); e = ttk.Entry(k, width=22); e.insert(0, L["kod"]); e.config(state="readonly"); e.pack(side="left", padx=6); ttk.Button(k, text=T("Kopírovať"), command=lambda: (schranka(L["kod"]), ukaz(T("Skopírované.")))).pack(side="left")
     ttk.Button(f, text=T("Kúpiť licenciu, 10 € na rok") if L["predaj"] else T("Napísať nám o licenciu"), command=lambda: webbrowser.open(mail(L["kod"]))).grid(sticky="w", pady=(8, 2)); ttk.Button(f, text=T("Obchodné podmienky"), command=lambda: webbrowser.open(podmienky())).grid(sticky="w", pady=2); ttk.Label(f, text=T("Otvorí sa e-mail na info@marvtechnologies.sk s kódom zariadenia. Odošleš ho sám, aplikácia nič neposiela."), font=(F, 9), foreground="#777777", **st).grid(sticky="w")
-    if L["predaj"]: ttk.Label(f, text=T("Licenčný kľúč")).grid(sticky="w", pady=(12, 2)); v = tk.Text(f, width=50, height=3, font=("Consolas" if WIN else "Menlo", 10), wrap="char"); v.grid(sticky="w"); ttk.Button(f, text=T("Vložiť kľúč"), command=lambda: ukaz(a.kluc(v.get("1.0", "end")))).grid(sticky="w", pady=6)
+    if L["predaj"]: ttk.Label(f, text=T("Licenčný kľúč")).grid(sticky="w", pady=(12, 2)); v = ttk.Entry(f, width=50, show="•"); v.grid(sticky="w"); ttk.Button(f, text=T("Vložiť kľúč"), command=lambda: ukaz(a.kluc(v.get()))).grid(sticky="w", pady=6); ttk.Label(f, text=T("Kúpený kľúč sa raz overí na stránke marvtechnologies.sk. Kľúč sa zašifruje už v prehliadači, odošle sa iba jeho odtlačok a kód zariadenia. Potom platí iba v tomto zariadení."), font=(F, 9), foreground="#777777", **st).grid(sticky="w")
     else: ttk.Label(f, text=T("Kľúče sa v tejto verzii ešte nevydávajú."), foreground="#777777").grid(sticky="w", pady=(12, 2))
     odp.grid(sticky="w"); ttk.Button(f, text=T("Zavrieť"), command=w.destroy).grid(sticky="e", pady=(8, 0)); ukaz(); return w
 def okno(s=None):

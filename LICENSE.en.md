@@ -31,7 +31,7 @@ The Holder may use, change, sell and license the Work without limits. Other peop
 4. A licence key is only for the device it was issued for. It must not be published, sold or bypassed.
 5. The price does not include services from other companies, such as Claude or OpenAI.
 6. The permission is non-exclusive.
-7. This licence does not affect statutory consumer rights. Where a point conflicts with them, the law applies. Purchases are covered in detail by the [terms and conditions](https://marv.sk/kai-mayday/terms.html).
+7. This licence does not affect statutory consumer rights. Where a point conflicts with them, the law applies. Purchases are covered in detail by the [terms and conditions](https://marvtechnologies.sk/kai-mayday/terms.html).
 
 ## 4. Conditions for the User
 

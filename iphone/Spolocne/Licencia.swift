@@ -26,11 +26,17 @@ enum Licencia {
         var u = Calendar(identifier: .gregorian); u.timeZone = TimeZone(identifier: "UTC")!; var m = Calendar(identifier: .gregorian); m.timeZone = .current
         return u.dateComponents([.day], from: u.date(from: DateComponents(year: 2026, month: 1, day: 1))!, to: u.date(from: m.dateComponents([.year, .month, .day], from: d))!).day!
     }
+    /// Kúpený kľúč KAI-XXXXX-XXXXX-XXXXX-XXXXX. Sám nič neodomkne: stránka marvtechnologies.sk ho priradí k zariadeniu a vráti licenciu KAI1-…
+    static func aktivacia(_ kluc: String, kod: String) -> URL? {
+        let k = kluc.uppercased().filter { !$0.isWhitespace && !"-–—".contains($0) }; guard k.count == 23, k.hasPrefix("KAI"), !kod.isEmpty, k.allSatisfy({ "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567".contains($0) }) else { return nil }
+        return URL(string: "https://marvtechnologies.sk/kai-mayday/aktivuj.html#kod=\(kod)&kluc=\(k)")      // za #: v adrese sa na server neposiela
+    }
+    /// verejny = 64 B autora, za nimi môže byť 64 B kľúča webu
     static func over(_ kluc: String, kod: String, verejny: Data, dnes: Int = den()) -> (Stav, Int?) {
         let k = kluc.uppercased().filter { !$0.isWhitespace && !"-–—".contains($0) }
         guard k.count < 200, k.hasPrefix("KAI1"), let b = z32(String(k.dropFirst(4))), b.count == 81, b[0] == 1,
-              let p = try? P256.Signing.PublicKey(rawRepresentation: verejny), let s = try? P256.Signing.ECDSASignature(rawRepresentation: Data(b[17...])),
-              p.isValidSignature(s, for: Data(b[..<17])), let z = z32(kod), z.count == 11, Array(SHA256.hash(data: Data(z[..<10])).prefix(1)) == [z[10]] else { return (.neplatny, nil) }
+              let s = try? P256.Signing.ECDSASignature(rawRepresentation: Data(b[17...])),
+              stride(from: 0, to: verejny.count, by: 64).contains(where: { i in (try? P256.Signing.PublicKey(rawRepresentation: Data(verejny.dropFirst(i).prefix(64))))?.isValidSignature(s, for: Data(b[..<17])) == true }), let z = z32(kod), z.count == 11, Array(SHA256.hash(data: Data(z[..<10])).prefix(1)) == [z[10]] else { return (.neplatny, nil) }
         let do_ = Int(b[1]) << 8 | Int(b[2]); return (Array(b[3..<13]) != Array(z[..<10]) ? .ine_zariadenie : dnes <= do_ ? .plati : .skoncila, do_)
     }
 }

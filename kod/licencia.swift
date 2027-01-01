@@ -27,7 +27,8 @@ extension Date.FormatStyle { var vUTC: Date.FormatStyle { var s = self; s.timeZo
     static let o = Licencia()
     @Published var s: StavLicencie?; @Published var odpoved = ""; @Published var robi = false; @Published var okno = false; @Published var kam = SAMOSTATNA && Nastavenia.citaj()["pomocnik"] == nil
     func obnov() { if SAMOSTATNA { spusti(nil) } }
-    func vloz(_ k: String) { spusti(k) }
+    private var kupeny = ""
+    func vloz(_ k: String) { kupeny = k.uppercased().filter { "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567".contains($0) }; spusti(k) }
     private func spusti(_ k: String?) {
         guard !robi, let py = Nastavenia.python else { odpoved = T("Stav licencie sa nedá zistiť."); return }; robi = true; odpoved = ""
         Task.detached {
@@ -39,7 +40,7 @@ extension Date.FormatStyle { var vUTC: Date.FormatStyle { var s = self; s.timeZo
     }
     private func hotovo(_ n: StavLicencie?) {
         robi = false; guard let n else { odpoved = T("Stav licencie sa nedá zistiť."); return }; s = n
-        switch n.kluc { case "plati": odpoved = T("Licencia platí do {0}.", n.datum); case "neplatny": odpoved = T("Kľúč nesedí. Skontroluj, či je skopírovaný celý."); case "ine_zariadenie": odpoved = T("Tento kľúč patrí inému zariadeniu."); case "skoncila": odpoved = T("Platnosť tohto kľúča sa už skončila."); case "nevydavame": odpoved = T("Kľúče sa v tejto verzii ešte nevydávajú."); default: break }
+        switch n.kluc { case "plati": odpoved = T("Licencia platí do {0}.", n.datum); case "aktivovat": odpoved = T("Otvorila sa stránka marvtechnologies.sk. Kľúč na nej raz over a licenciu vlož sem."); if let u = URL(string: "https://marvtechnologies.sk/kai-mayday/" + (Nastavenia.o.jazyk == "sk" ? "aktivuj" : "activate") + ".html#kod=\(n.kod)&kluc=\(kupeny)") { NSWorkspace.shared.open(u) }; case "neplatny": odpoved = T("Kľúč nesedí. Skontroluj, či je skopírovaný celý."); case "ine_zariadenie": odpoved = T("Tento kľúč patrí inému zariadeniu."); case "skoncila": odpoved = T("Platnosť tohto kľúča sa už skončila."); case "nevydavame": odpoved = T("Kľúče sa v tejto verzii ešte nevydávajú."); default: break }
     }
     /// predvyplnený e-mail; odošle ho až človek
     func mail(_ kod: String) -> URL? {
@@ -60,13 +61,14 @@ struct LicenciaOkno: View {
                 LabeledContent(T("Kód zariadenia")) { HStack { Text(s.kod).font(.body.monospaced()).textSelection(.enabled); Button(T("Kopírovať")) { NSPasteboard.general.clearContents(); NSPasteboard.general.setString(s.kod, forType: .string); l.odpoved = T("Skopírované.") } } }
                 VStack(alignment: .leading, spacing: 4) {
                     Button(s.predaj ? T("Kúpiť licenciu, 10 € na rok") : T("Napísať nám o licenciu")) { if let u = l.mail(s.kod) { NSWorkspace.shared.open(u) } }
-                    Button(T("Obchodné podmienky")) { NSWorkspace.shared.open(URL(string: "https://marv.sk/kai-mayday/" + (Nastavenia.o.jazyk == "sk" ? "podmienky" : "terms") + ".html")!) }.buttonStyle(.link)
+                    Button(T("Obchodné podmienky")) { NSWorkspace.shared.open(URL(string: "https://marvtechnologies.sk/kai-mayday/" + (Nastavenia.o.jazyk == "sk" ? "podmienky" : "terms") + ".html")!) }.buttonStyle(.link)
                     Text(T("Otvorí sa e-mail na info@marvtechnologies.sk s kódom zariadenia. Odošleš ho sám, aplikácia nič neposiela.")).font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
                 }
                 Divider()
                 if s.predaj {
-                    Text(T("Licenčný kľúč")); TextField("KAI1-…", text: $k.a, axis: .vertical).lineLimit(3...4).font(.body.monospaced())
+                    Text(T("Licenčný kľúč")); SecureField("KAI-…", text: $k.a).font(.body.monospaced())
                     Button(T("Vložiť kľúč")) { l.vloz(k.a) }.disabled(l.robi || k.a.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                    Text(T("Kúpený kľúč sa raz overí na stránke marvtechnologies.sk. Kľúč sa zašifruje už v prehliadači, odošle sa iba jeho odtlačok a kód zariadenia. Potom platí iba v tomto zariadení.")).font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
                 } else { Text(T("Kľúče sa v tejto verzii ešte nevydávajú.")).foregroundStyle(.secondary) }
             } else if l.odpoved.isEmpty { Text(T("Zisťujem stav licencie.")).foregroundStyle(.secondary) }
             if !l.odpoved.isEmpty { Text(l.odpoved).font(.callout.bold()).fixedSize(horizontal: false, vertical: true) }

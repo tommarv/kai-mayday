@@ -55,8 +55,11 @@
   <string name="lic_ine">This key belongs to another device.</string>
   <string name="lic_stary">This key has already expired.</string>
   <string name="lic_zly">The key does not match. Check that you copied all of it.</string>
+  <string name="lic_over">Check the key on the page and tap Back to KAI Mayday.</string>
+  <string name="lic_raz">A purchased key is checked once on the marvtechnologies.sk page. The key is encrypted in the browser, only its fingerprint and the device code are sent. After that it works on this device only.</string>
+  <string name="lic_aktivuj">https://marvtechnologies.sk/kai-mayday/activate.html</string>
   <string name="lic_nie">Keys are not issued for this version yet.</string>
   <string name="lic_zavri">Close</string>
   <string name="lic_podm">Terms and conditions</string>
-  <string name="lic_url">https://marv.sk/kai-mayday/terms.html</string>
+  <string name="lic_url">https://marvtechnologies.sk/kai-mayday/terms.html</string>
 </resources>

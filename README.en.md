@@ -6,7 +6,7 @@
 
 Say **“Mayday”**, speak, then say **“koniec”** (Slovak for “the end”). The app turns your speech into text on your own computer and passes it to an AI agent such as Claude.
 
-**Status: test version 1.13.0 for Mac.** It has not been tested on another computer yet. See the [manual](MANUAL_EN.md).
+**Status: test version 1.14.0 for Mac.** It has not been tested on another computer yet. See the [manual](MANUAL_EN.md).
 
 ## What it does
 
@@ -26,14 +26,15 @@ Say **“Mayday”**, speak, then say **“koniec”** (Slovak for “the end”
 | System | Status |
 |---|---|
 | macOS 26 or later, Apple silicon | in use |
-| Windows | test version 0.6, not yet run on Windows |
-| Android 13 or later | test version 0.3.1, emulator only so far; Slovak on the phone unverified |
-| iPhone, iOS 18 or later | test version 0.6, source code only; tried on an iPhone 17 Pro in Slovak |
+| Windows | test version 0.7, not yet run on Windows |
+| Android 13 or later | test version 0.4, emulator only so far; Slovak on the phone unverified |
+| iPhone, iOS 18 or later | test version 0.7, source code only; tried on an iPhone 17 Pro in Slovak |
 
 **iPhone:** [how to set up the Claude shortcut and start it by saying Mayday](SHORTCUT_IPHONE.md).
 
 ## What is new on iPhone
 
+- **0.7:** a purchased key is checked once on marvtechnologies.sk and then works on this phone.
 - **0.6:** a guide to the Claude shortcut inside the app, with a button that opens Shortcuts.
 - **0.5:** with ChatGPT selected, the text is copied after “koniec” and ChatGPT opens, not tried live yet. The ChatGPT actions in Shortcuts that we tried return no answer. Hearing the answer works with Claude only.
 - **0.4:** the answer appears on the screen and is read aloud, without confirming it with OK.

@@ -11,6 +11,7 @@ for n in ("Instaluj.command", "Odinstaluj.command", "CITAJ.txt"): shutil.copy2(T
 for n in ("Instaluj.command", "Odinstaluj.command"): (D / n).chmod(0o755)
 subprocess.run(["ditto", S / "KAI Mayday.app", A / "KAI Mayday.app"], check=True); shutil.copy2(T / "poziadavky_sucty.txt", A)
 for n in ("kod/mayday.py", "kod/demo.py", "kod/licencia.py", *(["kod/verejny.hex"] if (S / "kod/verejny.hex").exists() else []), "kod/model.py", "kod/hlas.py", "kod/ecapa.py", "kod/jazyky/sk.json", "kod/jazyky/en.json", "test_mayday.py"): (A / n).parent.mkdir(parents=True, exist_ok=True); shutil.copy2(S / n, A / n)
+q = A / "kod/demo.py"; t = q.read_text("utf-8"); assert t.count("BALIK = False") == 1; q.write_text(t.replace("BALIK = False", "BALIK = True"), "utf-8")
 (A / "modely/ecapa").mkdir(parents=True); [shutil.copy2(L / "modely/ecapa" / n, A / "modely/ecapa" / n) for n in ("embedding_model.ckpt", "ZDROJ.txt")]
 for n in ("LICENSE.md", "LICENSE.en.md"): shutil.copy2(L.parent / "KAI_MAYDAY_GITHUB/repo" / n, D / n)
 for n in ("TRETIE_STRANY.md", "THIRD_PARTY.en.md", "APACHE-2.0.txt"): shutil.copy2(L / "balik" / n, D / n)

@@ -21,6 +21,8 @@
   "Kľúče sa v tejto verzii ešte nevydávajú.": "Keys are not issued for this version yet.",
   "Licenčný kľúč": "Licence key",
   "Vložiť kľúč": "Enter key",
+  "Otvorila sa stránka marvtechnologies.sk. Kľúč na nej raz over a licenciu vlož sem.": "The marvtechnologies.sk page has opened. Check the key there once and paste the licence here.",
+  "Kúpený kľúč sa raz overí na stránke marvtechnologies.sk. Kľúč sa zašifruje už v prehliadači, odošle sa iba jeho odtlačok a kód zariadenia. Potom platí iba v tomto zariadení.": "A purchased key is checked once on the marvtechnologies.sk page. The key is encrypted in the browser, only its fingerprint and the device code are sent. After that it works on this device only.",
   "Hotovo": "Done",
   "Kľúč nesedí. Skontroluj, či je skopírovaný celý.": "The key does not match. Check that you copied all of it.",
   "Tento kľúč patrí inému zariadeniu.": "This key belongs to another device.",

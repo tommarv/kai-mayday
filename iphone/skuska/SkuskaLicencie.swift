@@ -5,7 +5,7 @@ import Security
     @MainActor static func main() throws {
         var n = 0; func ok(_ b: Bool, _ c: String) { n += 1; if !b { print("ZLE: \(c)"); exit(1) } }
         let v = try JSONSerialization.jsonObject(with: Data(contentsOf: URL(fileURLWithPath: CommandLine.arguments[1]))) as! [String: Any]; func t(_ k: String) -> String { v[k] as! String }
-        let ostry = Demo.verejny(try String(contentsOfFile: CommandLine.arguments[2], encoding: .utf8)); ok(ostry?.count == 64, "verejny.hex v projekte")
+        let ostry = Demo.verejny(try String(contentsOfFile: CommandLine.arguments[2], encoding: .utf8)); ok([64, 128].contains(ostry?.count), "verejny.hex v projekte")
         func z(_ a: Int, _ b: Int) -> Demo.Zaznam { .init(zac: a, posl: b) }; func d(_ s: Demo.Zaznam?, _ dnes: Int) -> Demo { Demo.stav(.dalsi(s, dnes: dnes), .neplatny, nil, dnes: dnes) }
         ok(d(nil, 400).dni == 30, "prvý deň"); ok(!d(z(400, 400), 422).upozorni && d(z(400, 400), 423).upozorni, "upozornenie 7 dní"); ok(d(z(400, 428), 429).dni == 1, "30. deň"); ok(d(z(400, 429), 430).co == .demoKoniec, "31. deň"); ok(!d(z(400, 430), 405).smie, "vrátené hodiny")
         ok(!Demo.Zaznam.dalsi(nil, dnes: 100).zapise, "hodiny pred rokom 2027 sa nezapíšu"); for s in ["", "x", "5", "9,3", "1,2,3"] { ok(Demo.Zaznam(s) == nil, "pokazený záznam \(s)") }; ok(Demo.Zaznam("400,410") == z(400, 410), "záznam tam a späť")

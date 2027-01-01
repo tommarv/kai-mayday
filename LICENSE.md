@@ -31,7 +31,7 @@ Nositeľ smie Dielo používať, meniť, predávať a licencovať bez obmedzenia
 4. Licenčný kľúč je iba pre zariadenie, na ktoré bol vydaný. Nesmie sa zverejniť, predať ani obchádzať.
 5. Cena nezahŕňa služby iných firiem, napríklad Claude alebo OpenAI.
 6. Povolenie je nevýhradné.
-7. Zákonné práva spotrebiteľa nie sú touto licenciou dotknuté. Ak sa s nimi niektorý bod rozchádza, platí zákon. Kúpu podrobne upravujú [obchodné podmienky](https://marv.sk/kai-mayday/podmienky.html).
+7. Zákonné práva spotrebiteľa nie sú touto licenciou dotknuté. Ak sa s nimi niektorý bod rozchádza, platí zákon. Kúpu podrobne upravujú [obchodné podmienky](https://marvtechnologies.sk/kai-mayday/podmienky.html).
 
 ## 4. Podmienky pre Používateľa
 
