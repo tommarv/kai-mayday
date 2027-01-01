@@ -30,11 +30,17 @@ Povieš **„Mayday“**, hovoríš, povieš **„koniec“**. Aplikácia rozpoz
 | macOS 26 a novší, Apple Silicon | používa sa |
 | Windows | skúšobná verzia 0.6, na Windows ešte nespustená |
 | Android 13 a novší | skúšobná verzia 0.3.1, zatiaľ iba v emulátore; slovenčina v telefóne neoverená |
-| iPhone | projekt pripravený, ešte nezostavený |
+| iPhone, iOS 18 a novší | skúšobná verzia 0.4, iba zdrojový kód; vyskúšané na iPhone 17 Pro po slovensky |
+
+## Čo je nové v iPhone verzii
+
+- **0.4:** odpoveď sa ukáže na obrazovke a prečíta nahlas, bez potvrdenia tlačidlom OK.
+- **0.3:** „koniec“ uprostred vety už diktát neodošle. Ticho ho ukončí až po 6 sekundách. Žlté tlačidlo má spustiť skratku Mayday, naživo zatiaľ nevyskúšané.
+- **0.2:** demo na 30 dní, licenčný kľúč a prepis reči iba v telefóne.
 
 ## Súkromie
 
-Na Macu a vo Windows sa zvuk neukladá ani neposiela, prepis beží v počítači. Na Androide prepisuje iba samotný telefón. Ak to nevie, diktovanie sa nezapne. Hotový text ide agentovi, ktorého si zvolíš. Hlasové vzory ani nahrávky v tomto repozitári nie sú.
+Na Macu a vo Windows sa zvuk neukladá ani neposiela, prepis beží v počítači. Na Androide a iPhone prepisuje iba samotný telefón. Ak to nevie, diktovanie sa nezapne. Hotový text ide agentovi, ktorého si zvolíš. Hlasové vzory ani nahrávky v tomto repozitári nie sú.
 
 ## Doplnok do Claude Code
 

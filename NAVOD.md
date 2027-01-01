@@ -1,6 +1,6 @@
 # KAI Mayday, návod
 
-Verzia 1.13.0 pre Mac, 0.6 pre Windows, 0.3.1 pre Android. In English: [MANUAL_EN.md](MANUAL_EN.md)
+Verzia 1.13.0 pre Mac, 0.6 pre Windows, 0.3.1 pre Android, 0.4 pre iPhone. In English: [MANUAL_EN.md](MANUAL_EN.md)
 
 ## 1. Čo potrebuješ
 
@@ -16,7 +16,7 @@ Verzia 1.13.0 pre Mac, 0.6 pre Windows, 0.3.1 pre Android. In English: [MANUAL_E
 
 Skúšané je to iba na MacBooku Pro M5 Pro s 24 GB. Na skutočnom Windows to ešte nebežalo. Pamäť 16 GB je odhad.
 
-Android má skúšobnú verziu, pozri nižšie. Na iPhone, iPad a Linux aplikácia zatiaľ nie je.
+Android a iPhone majú skúšobnú verziu, pozri nižšie. Pre iPad a Linux aplikácia zatiaľ nie je.
 
 ## 2. Inštalácia
 
@@ -58,6 +58,25 @@ Otvor súbor APK v telefóne a povoľ inštaláciu z tohto zdroja. Hore zvoľ po
 Reč prepisuje iba telefón, zvuk z neho neodíde. Preto na diktovanie treba **Android 13 alebo novší** a telefón, ktorý vie zvolený jazyk prepísať sám. Ak ho ponúka na stiahnutie, aplikácia sa opýta a telefón ho stiahne. Ak ho nevie, aplikácia to povie a nenahráva. Písať, kopírovať a posielať text sa dá aj tak, od Androidu 8.
 
 Ktoré telefóny vedia prepísať slovenčinu, zatiaľ nevieme. Google ju vo svojich [zverejnených zoznamoch](https://developers.google.com/ml-kit/genai/speech-recognition/android) neuvádza (stav 1. 1. 2027).
+
+### iPhone
+V App Store zatiaľ nie je a súbor na stiahnutie pre iPhone ponúknuť nevieme. Kto má Mac, zostaví si ju zo zdrojového kódu. Treba iPhone s iOS 18 alebo novším, Xcode a účet Apple, stačí bezplatný. S ním appka platí 7 dní, potom ju treba nainštalovať znova.
+
+1. Otvor v Xcode `iphone/KAI Mayday.xcodeproj`.
+2. V oboch cieľoch (KAI Mayday aj MaydayWidget) zvoľ v **Signing & Capabilities** svoj tím. Ak Xcode hlási obsadený identifikátor, zmeň ho na vlastný. Identifikátor widgetu musí začínať identifikátorom aplikácie.
+3. Pripoj iPhone káblom, zapni v ňom režim vývojára a v Xcode stlač **Run**.
+4. V iPhone otvor **Nastavenia → Všeobecné → VPN a správa zariadenia** a povoľ svoj účet.
+
+**Diktát:** ťukni na **Mayday**, hovor a povedz „koniec“. Reč prepisuje iba iPhone, zvuk z neho neodíde. Slovenčina funguje na iPhone 17 Pro, iné modely sme neskúšali. Widget spustí diktát ťuknutím, sám nepočúva.
+
+**Otázka do Claude a odpoveď nahlas, bez kopírovania:** v appke **Skratky** vytvor skratku s názvom **Mayday** z troch akcií:
+1. **Nadiktovať text** (KAI Mayday).
+2. **Ask Claude** (Claude), do otázky vlož výsledok prvej akcie. Šípkou otvor možnosti a vypni zobrazenie pri spustení, inak treba odpoveď potvrdiť tlačidlom OK.
+3. **Prečítať odpoveď nahlas** (KAI Mayday), vlož do nej odpoveď z Claude.
+
+Odpoveď sa ukáže v KAI Mayday a prečíta sa nahlas, aj so stíšeným zvonením. Vyskúšané na iPhone 17 Pro. Žlté tlačidlo v appke má po slove „koniec“ spustiť tú istú skratku. Dá sa to vypnúť prepínačom. Pre ChatGPT má byť skratka s názvom **Mayday ChatGPT** a akciou Ask ChatGPT. Toto žlté tlačidlo a ChatGPT naživo vyskúšané ešte nie sú.
+
+**Slovo Mayday bez ťuknutia:** iPhone má na to **Nastavenia → Prístupnosť → Hlasové skratky**. So slovenčinou to ešte overené nemáme. KAI Mayday sa pri diktáte vždy otvorí na obrazovke.
 
 ## 3. Prvé spustenie
 1. Rozprávaj asi pol minúty čokoľvek normálnym hlasom v tichu. Aplikácia sa naučí tvoj hlas.
@@ -134,7 +153,7 @@ Po každej časti čítania je krátka prestávka, v nej mikrofón počuje „st
 **Demo** má 30 dní od prvého spustenia a vie všetko. Netreba účet ani kartu. Posledných 7 dní okno ukazuje, koľko ostáva.
 
 **Licencia** stojí 10 € za jedno zariadenie a rok:
-1. Otvor **Nastavenia → Licencia…** (Windows a Android: tlačidlo v okne).
+1. Otvor **Nastavenia → Licencia…** (Windows, Android a iPhone: tlačidlo alebo riadok v okne).
 2. Klikni **Kúpiť licenciu**. Otvorí sa e-mail s kódom zariadenia, ktorý odošleš sám. Vedľa je odkaz na obchodné podmienky.
 3. Po zaplatení dostaneš kľúč. Vlož ho do poľa a klikni **Vložiť kľúč**.
 
@@ -142,7 +161,7 @@ Dva týždne pred koncom sa ukáže pripomienka. Licencia sa sama nepredĺži. K
 
 Po skončení sa nedá začať nový diktát ani rozhovor. Rozpísaný diktát sa dokončí a ostatné funguje ďalej. Aplikácia nič neposiela, kľúč overí v zariadení. Kým okno píše, že sa kľúče ešte nevydávajú, beží iba demo.
 
-Začiatok dema a kľúč ostávajú v počítači aj po odinštalovaní. V telefóne sa s aplikáciou vymažú, preto si kľúč odlož.
+Začiatok dema a kľúč ostávajú v počítači aj po odinštalovaní. V telefóne s Androidom sa s aplikáciou vymažú, preto si kľúč odlož.
 
 ## 6. Keď niečo nejde
 

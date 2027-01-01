@@ -16,9 +16,25 @@ Version 1.13.0 for Mac, 0.6 for Windows, 0.3.1 for Android. Po slovensky: [NAVOD
 
 It has been tested only on a MacBook Pro M5 Pro with 24 GB. It has not yet run on a real Windows PC. The 16 GB figure is an estimate.
 
-There is a test version for Android. There is no app for iPhone, iPad or Linux yet.
+There are test versions for Android and iPhone. There is no app for iPad or Linux yet.
 
 **Android:** speech is transcribed on the phone only and the audio never leaves it. Dictation therefore needs **Android 13 or newer** and a phone that can transcribe the chosen language by itself. If the phone offers the language for download, the app asks first. If the phone cannot do it, the app says so and does not record. Typing, copying and sending text works from Android 8. We do not know yet which phones can transcribe Slovak. Google does not name it in its [published lists](https://developers.google.com/ml-kit/genai/speech-recognition/android) (as of 1 January 2027).
+
+**iPhone (0.4):** it is not in the App Store and we cannot offer a download for iPhone yet. If you have a Mac, you can build it from source. You need an iPhone with iOS 18 or newer, Xcode and an Apple account. A free account is enough, the app then works for 7 days and has to be installed again. The window and the action names are in Slovak.
+
+1. Open `iphone/KAI Mayday.xcodeproj` in Xcode.
+2. Choose your team in **Signing & Capabilities** for both targets, KAI Mayday and MaydayWidget. If the identifier is taken, use your own. The widget identifier must start with the app identifier.
+3. Connect the iPhone by cable, turn on Developer Mode on it and press **Run** in Xcode.
+4. On the iPhone open **Settings → General → VPN & Device Management** and trust your account.
+
+Tap **Mayday**, speak and say "koniec" (with English selected, "over and out"). Speech is transcribed on the iPhone only and the audio never leaves it. Slovak works on an iPhone 17 Pro, other models have not been tried. The widget starts dictation with a tap, it does not listen.
+
+**Ask Claude and hear the answer without copying:** in the **Shortcuts** app create a shortcut named **Mayday** with three actions:
+1. **Nadiktovať text** (KAI Mayday), which takes dictation.
+2. **Ask Claude** (Claude), with the result of the first action as the question. Open its options with the arrow and turn off showing when run, otherwise you must confirm the answer with OK.
+3. **Prečítať odpoveď nahlas** (KAI Mayday), with the answer from Claude. It shows the answer and reads it aloud, even with the ringer silenced.
+
+This works on an iPhone 17 Pro. The yellow button should start the same shortcut after "koniec". For ChatGPT the shortcut should be named **Mayday ChatGPT** and use Ask ChatGPT. The yellow button and ChatGPT have not been tried live yet. Starting by voice through **Settings → Accessibility → Vocal Shortcuts** has not been tried yet either.
 
 ## 2. Installation
 

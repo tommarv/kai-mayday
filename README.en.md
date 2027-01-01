@@ -28,11 +28,17 @@ Say **“Mayday”**, speak, then say **“koniec”** (Slovak for “the end”
 | macOS 26 or later, Apple silicon | in use |
 | Windows | test version 0.6, not yet run on Windows |
 | Android 13 or later | test version 0.3.1, emulator only so far; Slovak on the phone unverified |
-| iPhone | project prepared, not built yet |
+| iPhone, iOS 18 or later | test version 0.4, source code only; tried on an iPhone 17 Pro in Slovak |
+
+## What is new on iPhone
+
+- **0.4:** the answer appears on the screen and is read aloud, without confirming it with OK.
+- **0.3:** “koniec” in the middle of a sentence no longer sends the dictation. Silence ends it only after 6 seconds. The yellow button should start the Mayday shortcut, not tried live yet.
+- **0.2:** 30-day demo, licence key and speech recognition on the phone only.
 
 ## Privacy
 
-On Mac and Windows, audio is not stored or sent. On Android only the phone itself transcribes it. If it cannot, dictation does not start. The finished text goes to the agent you choose. This repository contains no voice profiles or recordings.
+On Mac and Windows, audio is not stored or sent. On Android and iPhone only the phone itself transcribes it. If it cannot, dictation does not start. The finished text goes to the agent you choose. This repository contains no voice profiles or recordings.
 
 ## Licence
 
