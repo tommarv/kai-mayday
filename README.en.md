@@ -28,12 +28,13 @@ Say **“Mayday”**, speak, then say **“koniec”** (Slovak for “the end”
 | macOS 26 or later, Apple silicon | in use |
 | Windows | test version 0.6, not yet run on Windows |
 | Android 13 or later | test version 0.3.1, emulator only so far; Slovak on the phone unverified |
-| iPhone, iOS 18 or later | test version 0.4, source code only; tried on an iPhone 17 Pro in Slovak |
+| iPhone, iOS 18 or later | test version 0.5, source code only; tried on an iPhone 17 Pro in Slovak |
 
 **iPhone:** [how to set up the Mayday shortcut](SHORTCUT_IPHONE.md), step by step.
 
 ## What is new on iPhone
 
+- **0.5:** with ChatGPT selected, the text is copied after “koniec” and ChatGPT opens, not tried live yet. The ChatGPT actions in Shortcuts that we tried return no answer. Hearing the answer works with Claude only.
 - **0.4:** the answer appears on the screen and is read aloud, without confirming it with OK.
 - **0.3:** “koniec” in the middle of a sentence no longer sends the dictation. Silence ends it only after 6 seconds. The yellow button should start the Mayday shortcut, not tried live yet.
 - **0.2:** 30-day demo, licence key and speech recognition on the phone only.

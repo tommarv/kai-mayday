@@ -20,7 +20,7 @@ There are test versions for Android and iPhone. There is no app for iPad or Linu
 
 **Android:** speech is transcribed on the phone only and the audio never leaves it. Dictation therefore needs **Android 13 or newer** and a phone that can transcribe the chosen language by itself. If the phone offers the language for download, the app asks first. If the phone cannot do it, the app says so and does not record. Typing, copying and sending text works from Android 8. We do not know yet which phones can transcribe Slovak. Google does not name it in its [published lists](https://developers.google.com/ml-kit/genai/speech-recognition/android) (as of 1 January 2027).
 
-**iPhone (0.4):** it is not in the App Store and we cannot offer a download for iPhone yet. If you have a Mac, you can build it from source. You need an iPhone with iOS 18 or newer, Xcode and an Apple account. A free account is enough, the app then works for 7 days and has to be installed again. The window and the action names are in Slovak.
+**iPhone (0.5):** it is not in the App Store and we cannot offer a download for iPhone yet. If you have a Mac, you can build it from source. You need an iPhone with iOS 18 or newer, Xcode and an Apple account. A free account is enough, the app then works for 7 days and has to be installed again. The window and the action names are in Slovak.
 
 1. Open `iphone/KAI Mayday.xcodeproj` in Xcode.
 2. Choose your team in **Signing & Capabilities** for both targets, KAI Mayday and MaydayWidget. If the identifier is taken, use your own. The widget identifier must start with the app identifier.
@@ -34,7 +34,9 @@ Tap **Mayday**, speak and say "koniec" (with English selected, "over and out"). 
 2. **Ask Claude** (Claude), with the result of the first action as the question. Open its options with the arrow and turn off showing when run, otherwise you must confirm the answer with OK.
 3. **Prečítať odpoveď nahlas** (KAI Mayday), with the answer from Claude. It shows the answer and reads it aloud, even with the ringer silenced.
 
-This works on an iPhone 17 Pro. The yellow button should start the same shortcut after "koniec". For ChatGPT the shortcut should be named **Mayday ChatGPT** and use Ask ChatGPT. The yellow button and ChatGPT have not been tried live yet. Starting by voice through **Settings → Accessibility → Vocal Shortcuts** has not been tried yet either.
+This works on an iPhone 17 Pro. The yellow button should start the same shortcut after "koniec". The yellow button has not been tried live yet. Starting by voice through **Settings → Accessibility → Vocal Shortcuts** has not been tried yet either.
+
+**ChatGPT:** hearing the answer does not work yet. The ChatGPT actions in Shortcuts that we tried on 1 January 2027 only open the app and return no answer. With ChatGPT selected, the text is copied and ChatGPT opens when you finish. Paste the text there and send it.
 
 ## 2. Installation
 

@@ -6,10 +6,11 @@ struct Odovzdaj {
     mutating func daj(_ t: String, _ teraz: Date = .now) { text = t; kedy = teraz }
     /// raz a iba čerstvý, aby sa starý text neodoslal namiesto nového diktátu
     mutating func vezmi(_ teraz: Date = .now) -> String? { defer { text = "" }; let v = teraz.timeIntervalSince(kedy); return text.isEmpty || v < 0 || v > 30 ? nil : text }
-    static func meno(gpt: Bool) -> String { gpt ? "Mayday ChatGPT" : "Mayday" }
-    static func adresa(gpt: Bool) -> URL {
+    /// Iba pre Claude. ChatGPT (1. 1. 2027) v Skratkách odpoveď nevracia, iba sa otvorí.
+    static let meno = "Mayday"
+    static var adresa: URL {
         var u = URLComponents(); u.scheme = "shortcuts"; u.host = "x-callback-url"; u.path = "/run-shortcut"
-        u.queryItems = [.init(name: "name", value: meno(gpt: gpt)), .init(name: "x-success", value: "kaimayday://odoslane"), .init(name: "x-cancel", value: "kaimayday://neodoslane"), .init(name: "x-error", value: "kaimayday://neodoslane")]; return u.url!
+        u.queryItems = [.init(name: "name", value: meno), .init(name: "x-success", value: "kaimayday://odoslane"), .init(name: "x-cancel", value: "kaimayday://neodoslane"), .init(name: "x-error", value: "kaimayday://neodoslane")]; return u.url!
     }
 }
 extension Slova {

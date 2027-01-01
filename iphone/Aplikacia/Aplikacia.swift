@@ -80,11 +80,11 @@ import SwiftUI
         if hotovo || chyba != nil { let malo = text.trimmingCharacters(in: .whitespacesAndNewlines) != hotove; ukonci(); if malo { do { if let r = rozpoznavac { try spusti(r) } } catch { stav = "Mikrofón sa zastavil, ťukni znova." } } else { stav = !text.isEmpty ? "Skontroluj text a pošli ho" : chyba.map { $0.hasSuffix("No speech detected") || $0.contains(" 1110:") ? "Nič som nepočul, ťukni znova." : "iPhone reč neprepísal. \($0)" } ?? "Nič som nepočul, ťukni znova."; Ziadost.o.hotovo(text) } }      // po odmlke sa úsek uzavrie a počúva sa ďalej
     }
     func skonci(slovom: Bool = false) { guard pocuva else { return }; let zoSkratky = Ziadost.o.caka; ukonci(); text = Slova.predKoncom(text, en: en) ?? text; stav = text.isEmpty ? "Ťukni na Mayday a hovor" : "Skontroluj text a pošli ho"; Ziadost.o.hotovo(text)
-        if slovom, !zoSkratky, posielat, !text.isEmpty { Ziadost.o.odovzdaj.daj(text); odovzdane = text; stav = "Posielam do \(meno)…"; UIApplication.shared.open(Odovzdaj.adresa(gpt: gpt)) { ok in if !ok { Task { @MainActor in self.odoslane(false) } } } }
+        if slovom, !zoSkratky, posielat, !text.isEmpty { if gpt { return posli() }; Ziadost.o.odovzdaj.daj(text); odovzdane = text; stav = "Posielam do \(meno)…"; UIApplication.shared.open(Odovzdaj.adresa) { ok in if !ok { Task { @MainActor in self.odoslane(false) } } } }
     }
     func odoslane(_ ok: Bool) {
         _ = Ziadost.o.odovzdaj.vezmi(); guard !pocuva else { return }
-        if ok { if text == odovzdane { text = "" }; stav = "Odoslané. Ťukni na Mayday a hovor" } else { stav = "Neodoslalo sa. Skontroluj, či máš skratku s názvom „\(Odovzdaj.meno(gpt: gpt))“. Text ostal tu." }
+        if ok { if text == odovzdane { text = "" }; stav = "Odoslané. Ťukni na Mayday a hovor" } else { stav = "Neodoslalo sa. Skontroluj, či máš skratku s názvom „\(Odovzdaj.meno)“. Text ostal tu." }
     }
     private func ukonci() { beh += 1; pocuva = false; uroven = 0; motor.stop(); motor.inputNode.removeTap(onBus: 0); ziadost?.endAudio(); uloha?.cancel(); ziadost = nil; uloha = nil; do { try AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation) } catch { zapis("zvuk po diktate: \(error)") } }
     /// iPhone nedovolí vložiť text priamo do cudzej aplikácie: skopíruje sa a otvorí sa zvolená. Text sa nedáva do adresy.
@@ -126,7 +126,7 @@ struct Okno: View {
             Button { d.posli() } label: { Text("Poslať do \(d.meno)").frame(maxWidth: .infinity, minHeight: 40) }.buttonStyle(.bordered).disabled(d.text.isEmpty)
             HStack { ShareLink(item: d.text) { Label("Iná aplikácia", systemImage: "square.and.arrow.up").frame(maxWidth: .infinity, minHeight: 36) }; Button { UIPasteboard.general.string = d.text; d.stav = "Skopírované" } label: { Label("Kopírovať", systemImage: "doc.on.doc").frame(maxWidth: .infinity, minHeight: 36) } }.disabled(d.text.isEmpty).buttonStyle(.bordered)
             HStack { Button { d.citaj() } label: { Label("Prečítať", systemImage: "speaker.wave.2").frame(maxWidth: .infinity, minHeight: 36) }; Button(role: .destructive) { d.skonci(); d.text = "" } label: { Label("Vymazať", systemImage: "trash").frame(maxWidth: .infinity, minHeight: 36) } }.disabled(d.text.isEmpty).buttonStyle(.bordered)
-            Toggle("Po slove „\(d.en ? "over and out" : "koniec")“ hneď poslať", isOn: $d.posielat).font(.footnote).tint(zlta)
+            Toggle("Po slove „\(d.en ? "over and out" : "koniec")“ hneď \(d.gpt ? "skopírovať a otvoriť ChatGPT" : "poslať")", isOn: $d.posielat).font(.footnote).tint(zlta)
             if d.pocuva { Text("Reč sa prepisuje iba v iPhone.").font(.footnote).foregroundStyle(.secondary) }
             Button { d.skonci(); d.licOkno = true } label: { Text(d.lic.veta).font(.footnote).multilineTextAlignment(.leading).foregroundStyle(d.lic.s.upozorni ? .orange : .secondary).frame(minHeight: 32) }
         }.padding(20).tint(.white).background(Color(red: 0.03, green: 0.04, blue: 0.06))
