@@ -1,21 +1,8 @@
-# iPhone: set up the Mayday shortcut
+# iPhone: start the shortcut by saying Mayday
 
 [Slovensky](SKRATKA_IPHONE.md)
 
-You set it up once. Then you ask a question, Claude answers and the iPhone shows the answer and reads it aloud. You need KAI Mayday and the Claude app, signed in.
-
-## 1. Build the shortcut
-
-1. Open the Shortcuts app and tap + at the top right.
-2. Type KAI in the search field and add “Nadiktovať text”, which takes dictation.
-3. Search for Claude and add “Ask Claude”.
-4. In “Ask Claude” tap the grey word Message and choose the blue bubble “Nadiktovať text”.
-5. Tap the arrow › next to “Ask Claude” and turn off Show When Run. Otherwise you must confirm every answer with OK.
-6. Search for KAI again and add “Prečítať odpoveď nahlas”, which reads the answer aloud. It should contain the blue bubble “Ask Claude”. If it does not, insert it as in step 4.
-7. Tap the shortcut’s name at the top and rename it to Mayday.
-8. Tap ▶, ask a question and end with “koniec”. The first time, allow what the iPhone asks for.
-
-## 2. Start it by saying Mayday
+First build the shortcut with the guide [Mayday shortcut for Claude](iphone/SKRATKA_CLAUDE.md#mayday-shortcut-for-claude). Then:
 
 1. Open Settings → Accessibility → Vocal Shortcuts.
 2. Tap Set Up and choose the Mayday shortcut.

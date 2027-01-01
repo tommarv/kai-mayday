@@ -1,6 +1,6 @@
 # KAI Mayday, návod
 
-Verzia 1.13.0 pre Mac, 0.6 pre Windows, 0.3.1 pre Android, 0.5 pre iPhone. In English: [MANUAL_EN.md](MANUAL_EN.md)
+Verzia 1.13.0 pre Mac, 0.6 pre Windows, 0.3.1 pre Android, 0.6 pre iPhone. In English: [MANUAL_EN.md](MANUAL_EN.md)
 
 ## 1. Čo potrebuješ
 
@@ -69,10 +69,7 @@ V App Store zatiaľ nie je a súbor na stiahnutie pre iPhone ponúknuť nevieme.
 
 **Diktát:** ťukni na **Mayday**, hovor a povedz „koniec“. Reč prepisuje iba iPhone, zvuk z neho neodíde. Slovenčina funguje na iPhone 17 Pro, iné modely sme neskúšali. Widget spustí diktát ťuknutím, sám nepočúva.
 
-**Otázka do Claude a odpoveď nahlas, bez kopírovania:** v appke **Skratky** vytvor skratku s názvom **Mayday** z troch akcií:
-1. **Nadiktovať text** (KAI Mayday).
-2. **Ask Claude** (Claude), do otázky vlož výsledok prvej akcie. Šípkou otvor možnosti a vypni zobrazenie pri spustení, inak treba odpoveď potvrdiť tlačidlom OK.
-3. **Prečítať odpoveď nahlas** (KAI Mayday), vlož do nej odpoveď z Claude.
+**Otázka do Claude a odpoveď nahlas, bez kopírovania:** treba raz zložiť skratku **Mayday**. Postup je v appke pod **Ako nastaviť skratku pre Claude** a v [SKRATKA_IPHONE.md](SKRATKA_IPHONE.md).
 
 Odpoveď sa ukáže v KAI Mayday a prečíta sa nahlas, aj so stíšeným zvonením. Vyskúšané na iPhone 17 Pro. Žlté tlačidlo v appke má po slove „koniec“ spustiť tú istú skratku. Dá sa to vypnúť prepínačom. Žlté tlačidlo naživo vyskúšané ešte nie je.
 

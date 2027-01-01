@@ -107,6 +107,7 @@ nonisolated func zapis(_ t: @autoclosure () -> String) {
 struct Okno: View {
     @Bindable var d: Diktat
     private let odp = Odpoved.o
+    @State private var navod = false
     @FocusState private var pise: Bool
     let zlta = Color(red: 1, green: 0.77, blue: 0.2)
     var body: some View {
@@ -127,9 +128,11 @@ struct Okno: View {
             HStack { ShareLink(item: d.text) { Label("Iná aplikácia", systemImage: "square.and.arrow.up").frame(maxWidth: .infinity, minHeight: 36) }; Button { UIPasteboard.general.string = d.text; d.stav = "Skopírované" } label: { Label("Kopírovať", systemImage: "doc.on.doc").frame(maxWidth: .infinity, minHeight: 36) } }.disabled(d.text.isEmpty).buttonStyle(.bordered)
             HStack { Button { d.citaj() } label: { Label("Prečítať", systemImage: "speaker.wave.2").frame(maxWidth: .infinity, minHeight: 36) }; Button(role: .destructive) { d.skonci(); d.text = "" } label: { Label("Vymazať", systemImage: "trash").frame(maxWidth: .infinity, minHeight: 36) } }.disabled(d.text.isEmpty).buttonStyle(.bordered)
             Toggle("Po slove „\(d.en ? "over and out" : "koniec")“ hneď \(d.gpt ? "skopírovať a otvoriť ChatGPT" : "poslať")", isOn: $d.posielat).font(.footnote).tint(zlta)
+            if !d.gpt { Button { navod = true } label: { Label("Ako nastaviť skratku pre Claude", systemImage: "questionmark.circle").font(.footnote).frame(minHeight: 32) } }
             if d.pocuva { Text("Reč sa prepisuje iba v iPhone.").font(.footnote).foregroundStyle(.secondary) }
             Button { d.skonci(); d.licOkno = true } label: { Text(d.lic.veta).font(.footnote).multilineTextAlignment(.leading).foregroundStyle(d.lic.s.upozorni ? .orange : .secondary).frame(minHeight: 32) }
         }.padding(20).tint(.white).background(Color(red: 0.03, green: 0.04, blue: 0.06))
+        .sheet(isPresented: $navod) { SkratkaNavod() }
         .sheet(isPresented: $d.licOkno) { LicenciaOkno(l: d.lic) }
     }
 }

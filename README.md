@@ -30,12 +30,13 @@ Povieš **„Mayday“**, hovoríš, povieš **„koniec“**. Aplikácia rozpoz
 | macOS 26 a novší, Apple Silicon | používa sa |
 | Windows | skúšobná verzia 0.6, na Windows ešte nespustená |
 | Android 13 a novší | skúšobná verzia 0.3.1, zatiaľ iba v emulátore; slovenčina v telefóne neoverená |
-| iPhone, iOS 18 a novší | skúšobná verzia 0.5, iba zdrojový kód; vyskúšané na iPhone 17 Pro po slovensky |
+| iPhone, iOS 18 a novší | skúšobná verzia 0.6, iba zdrojový kód; vyskúšané na iPhone 17 Pro po slovensky |
 
-**iPhone:** [ako si nastaviť skratku Mayday](SKRATKA_IPHONE.md), krok po kroku.
+**iPhone:** [ako nastaviť skratku pre Claude](iphone/SKRATKA_CLAUDE.md) a [ako ju spúšťať slovom Mayday](SKRATKA_IPHONE.md).
 
 ## Čo je nové v iPhone verzii
 
+- **0.6:** návod na skratku pre Claude priamo v appke, tlačidlo Otvoriť Skratky.
 - **0.5:** keď je zvolený ChatGPT, po slove „koniec“ sa text skopíruje a otvorí sa ChatGPT, naživo zatiaľ nevyskúšané. Jeho akcie v Skratkách, ktoré sme skúsili, odpoveď nevracajú. Odpoveď nahlas funguje iba s Claude.
 - **0.4:** odpoveď sa ukáže na obrazovke a prečíta nahlas, bez potvrdenia tlačidlom OK.
 - **0.3:** „koniec“ uprostred vety už diktát neodošle. Ticho ho ukončí až po 6 sekundách. Žlté tlačidlo má spustiť skratku Mayday, naživo zatiaľ nevyskúšané.
